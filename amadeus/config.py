@@ -41,6 +41,13 @@ INSTRUMENTS = {
 }
 
 
+import os as _os
+
+# Instruments the bot actually scans and studies. Override with env ACTIVE_INSTRUMENTS="XAUUSD,NAS100,..."
+ACTIVE = [k.strip() for k in _os.environ.get("ACTIVE_INSTRUMENTS", "XAUUSD,NAS100,BTCUSD").split(",")
+          if k.strip() in INSTRUMENTS]
+
+
 @dataclass(frozen=True)
 class StyleParams:
     style: str            # "swing" or "scalp"

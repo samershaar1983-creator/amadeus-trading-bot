@@ -7,7 +7,7 @@ from pathlib import Path
 from dataclasses import replace
 
 from .research import FAMILIES, FAMILY_AR, study
-from .config import INSTRUMENTS, NEWS_BLACKOUT_MIN, QUALITY_GATE, STYLES
+from .config import ACTIVE, INSTRUMENTS, NEWS_BLACKOUT_MIN, QUALITY_GATE, STYLES
 from .data import download, drop_open_candle
 from .news import in_blackout
 from .risk import lot_size
@@ -26,7 +26,7 @@ def passes_gate(s: dict) -> bool:
 
 def full_backtest(save_trades: bool = True) -> dict:
     out = {"generated_at": datetime.now(timezone.utc).isoformat(timespec="minutes"), "setups": {}}
-    for key, inst in INSTRUMENTS.items():
+    for key, inst in ((k, INSTRUMENTS[k]) for k in ACTIVE):
         try:
             _study_instrument(key, inst, out, save_trades)
         except Exception:
@@ -92,7 +92,7 @@ def scan(results: dict | None = None, ignore_news: bool = False, include_b: bool
     if ev:
         notes.append(f"⛔ لا صفقات جديدة: خبر قوي قريب ({ev['title']})")
         return signals, notes
-    for key, inst in INSTRUMENTS.items():
+    for key, inst in ((k, INSTRUMENTS[k]) for k in ACTIVE):
         def ok(st):
             t = tier_of(st)
             return t == "A" or (include_b and t in ("B", "C"))
