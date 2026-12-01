@@ -24,9 +24,19 @@ def tg(text):
     r = requests.post(f"https://api.telegram.org/bot{TOKEN}/sendMessage",
                       json={"chat_id": CHAT, "text": text, "parse_mode": "Markdown"}, timeout=20)
     if not r.ok:
-        requests.post(f"https://api.telegram.org/bot{TOKEN}/sendMessage",
-                      json={"chat_id": CHAT, "text": text.replace("*", "").replace("`", "")}, timeout=20)
+        r = requests.post(f"https://api.telegram.org/bot{TOKEN}/sendMessage",
+                          json={"chat_id": CHAT, "text": text.replace("*", "").replace("`", "")}, timeout=20)
+    print("telegram:", r.status_code, r.json().get("description", "ok"))
 
+
+if os.environ.get("SEND_TEST") == "true":
+    res = engine.load_results()
+    on = [k for k, v in res.get("setups", {}).items() if v.get("approved")]
+    tg("✅ *Amadeus trading bot* متصل وشغال.\n\n"
+       f"الإعدادات المفعّلة حالياً: {', '.join(on) or 'لا شيء'}\n"
+       f"رأس المال: {CAPITAL:,.0f}$ | المخاطرة: {RISK:g}%\n"
+       "رح يفحص السوق كل ساعة ويبعتلك بس الصفقات المثبتة وتنبيهات الأخبار القوية.\n\n"
+       "⚠️ لا يوجد ضمان للربح. جرّب على حساب تجريبي أولاً.")
 
 sent = json.loads(SENT.read_text()) if SENT.exists() else []
 sigs, _ = engine.scan()

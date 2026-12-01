@@ -4,6 +4,11 @@ name: Signal scanner (free hosting option)
 # Optional repository variables DEFAULT_CAPITAL and DEFAULT_RISK_PCT.
 on:
   workflow_dispatch:
+    inputs:
+      test:
+        description: "Send a test message to Telegram"
+        type: boolean
+        default: false
   schedule:
     - cron: "4 * * * *"
 jobs:
@@ -14,11 +19,12 @@ jobs:
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       DEFAULT_CAPITAL: ${{ vars.DEFAULT_CAPITAL || '1000' }}
       DEFAULT_RISK_PCT: ${{ vars.DEFAULT_RISK_PCT || '1' }}
+      SEND_TEST: ${{ inputs.test }}
     steps:
       - uses: actions/checkout@v4
       - name: Skip when Telegram secrets are missing
         id: check
-        run: if [ -z "$TELEGRAM_BOT_TOKEN" ] || [ -z "$TELEGRAM_CHAT_ID" ]; then echo "skip=1" >> $GITHUB_OUTPUT; fi
+        run: if [ -z "$TELEGRAM_BOT_TOKEN" ] || [ -z "$TELEGRAM_CHAT_ID" ]; then echo "::warning::Telegram secrets missing"; echo "skip=1" >> $GITHUB_OUTPUT; fi
       - uses: actions/setup-python@v5
         if: steps.check.outputs.skip != '1'
         with:
