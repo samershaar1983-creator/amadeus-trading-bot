@@ -1,259 +1,437 @@
 {
-  "generated_at": "2026-12-01T19:48+00:00",
+  "generated_at": "2026-12-01T19:50+00:00",
   "setups": {
     "XAUUSD:swing": {
-      "trades": 7,
-      "years": 3.17,
-      "trades_per_month": 0.18,
-      "win_rate": 57.1,
-      "tp1_rate": 57.1,
-      "tp2_rate": 42.9,
-      "tp3_rate": 42.9,
-      "expectancy_r": 0.83,
-      "total_r": 5.81,
-      "profit_factor": 12.67,
-      "max_dd_r": -0.25,
-      "max_dd_pct": -0.25,
-      "return_pct": 5.92,
-      "max_losing_streak": 1,
+      "trades": 16,
+      "years": 3.72,
+      "trades_per_month": 0.36,
+      "win_rate": 56.2,
+      "tp1_rate": 43.8,
+      "tp2_rate": 25.0,
+      "tp3_rate": 12.5,
+      "expectancy_r": 0.72,
+      "total_r": 11.52,
+      "profit_factor": 4.94,
+      "max_dd_r": -2.31,
+      "max_dd_pct": -2.3,
+      "return_pct": 12.02,
+      "max_losing_streak": 4,
       "per_year": {
         "2023": {
-          "trades": 3,
-          "R": 3.73
+          "trades": 4,
+          "R": 4.6
         },
         "2024": {
-          "trades": 2,
-          "R": 0.27
+          "trades": 4,
+          "R": 1.93
         },
         "2025": {
-          "trades": 1,
-          "R": 2.0
+          "trades": 3,
+          "R": 4.93
         },
         "2026": {
-          "trades": 1,
-          "R": -0.19
+          "trades": 5,
+          "R": 0.06
         }
       },
+      "approved": true,
+      "params": {
+        "tp_r": [
+          1.5,
+          3.0,
+          4.5
+        ],
+        "min_sl_atr": 1.5,
+        "adx_min": 20,
+        "mode": "pullback",
+        "rsi_pull": 50,
+        "breakout_n": 20,
+        "long_only": false
+      },
+      "split_date": "2024-11-29",
+      "in_sample": {
+        "trades": 8,
+        "win_rate": 62.5,
+        "profit_factor": 11.69,
+        "expectancy_r": 0.816,
+        "total_r": 6.53
+      },
+      "out_of_sample": {
+        "trades": 8,
+        "win_rate": 50.0,
+        "profit_factor": 3.16,
+        "expectancy_r": 0.624,
+        "total_r": 4.99
+      },
+      "variants_tested": 102,
+      "top5_passing_oos": 5,
       "data_from": "2021-12-01",
-      "data_to": "2026-12-01",
-      "approved": false
+      "data_to": "2026-12-01"
     },
     "XAUUSD:scalp": {
-      "trades": 50,
-      "years": 2.17,
-      "trades_per_month": 1.92,
-      "win_rate": 42.0,
-      "tp1_rate": 34.0,
-      "tp2_rate": 14.0,
-      "tp3_rate": 8.0,
-      "expectancy_r": -0.213,
-      "total_r": -10.65,
-      "profit_factor": 0.6,
-      "max_dd_r": -12.12,
-      "max_dd_pct": -11.59,
-      "return_pct": -10.29,
-      "max_losing_streak": 4,
+      "trades": 197,
+      "years": 2.07,
+      "trades_per_month": 7.93,
+      "win_rate": 52.8,
+      "tp1_rate": 51.8,
+      "tp2_rate": 38.1,
+      "tp3_rate": 31.0,
+      "expectancy_r": 0.073,
+      "total_r": 14.46,
+      "profit_factor": 1.15,
+      "max_dd_r": -10.23,
+      "max_dd_pct": -9.83,
+      "return_pct": 14.16,
+      "max_losing_streak": 7,
+      "per_year": {
+        "2024": {
+          "trades": 38,
+          "R": 11.89
+        },
+        "2025": {
+          "trades": 127,
+          "R": 5.89
+        },
+        "2026": {
+          "trades": 32,
+          "R": -3.32
+        }
+      },
+      "approved": false,
+      "params": {
+        "tp_r": [
+          1.0,
+          1.5,
+          2.0
+        ],
+        "min_sl_atr": 1.0,
+        "adx_min": 22.0,
+        "mode": "meanrev",
+        "rsi_pull": 45.0,
+        "breakout_n": 20,
+        "long_only": true
+      },
+      "split_date": "2025-12-12",
+      "in_sample": {
+        "trades": 159,
+        "win_rate": 54.7,
+        "profit_factor": 1.24,
+        "expectancy_r": 0.115,
+        "total_r": 18.26
+      },
+      "out_of_sample": {
+        "trades": 38,
+        "win_rate": 44.7,
+        "profit_factor": 0.82,
+        "expectancy_r": -0.1,
+        "total_r": -3.8
+      },
+      "variants_tested": 102,
+      "top5_passing_oos": 0,
+      "data_from": "2024-07-11",
+      "data_to": "2026-12-01"
+    },
+    "NAS100:swing": {
+      "trades": 39,
+      "years": 3.53,
+      "trades_per_month": 0.92,
+      "win_rate": 51.3,
+      "tp1_rate": 51.3,
+      "tp2_rate": 33.3,
+      "tp3_rate": 15.4,
+      "expectancy_r": 0.437,
+      "total_r": 17.05,
+      "profit_factor": 1.89,
+      "max_dd_r": -5.79,
+      "max_dd_pct": -5.69,
+      "return_pct": 17.96,
+      "max_losing_streak": 5,
+      "per_year": {
+        "2023": {
+          "trades": 6,
+          "R": 1.5
+        },
+        "2024": {
+          "trades": 13,
+          "R": 11.4
+        },
+        "2025": {
+          "trades": 9,
+          "R": 7.95
+        },
+        "2026": {
+          "trades": 11,
+          "R": -3.8
+        }
+      },
+      "approved": true,
+      "params": {
+        "tp_r": [
+          1.5,
+          3.0,
+          4.5
+        ],
+        "min_sl_atr": 1.0,
+        "adx_min": 20.0,
+        "mode": "meanrev",
+        "rsi_pull": 45.0,
+        "breakout_n": 20,
+        "long_only": true
+      },
+      "split_date": "2024-11-29",
+      "in_sample": {
+        "trades": 18,
+        "win_rate": 50.0,
+        "profit_factor": 2.37,
+        "expectancy_r": 0.689,
+        "total_r": 12.4
+      },
+      "out_of_sample": {
+        "trades": 21,
+        "win_rate": 52.4,
+        "profit_factor": 1.46,
+        "expectancy_r": 0.221,
+        "total_r": 4.64
+      },
+      "variants_tested": 102,
+      "top5_passing_oos": 4,
+      "data_from": "2021-12-01",
+      "data_to": "2026-12-01"
+    },
+    "NAS100:scalp": {
+      "trades": 17,
+      "years": 2.05,
+      "trades_per_month": 0.69,
+      "win_rate": 58.8,
+      "tp1_rate": 47.1,
+      "tp2_rate": 23.5,
+      "tp3_rate": 5.9,
+      "expectancy_r": 0.21,
+      "total_r": 3.58,
+      "profit_factor": 1.57,
+      "max_dd_r": -3.11,
+      "max_dd_pct": -3.08,
+      "return_pct": 3.54,
+      "max_losing_streak": 2,
       "per_year": {
         "2024": {
           "trades": 5,
-          "R": -1.81
+          "R": 4.09
         },
         "2025": {
-          "trades": 28,
-          "R": -3.2
-        },
-        "2026": {
-          "trades": 17,
-          "R": -5.63
-        }
-      },
-      "data_from": "2024-07-11",
-      "data_to": "2026-12-01",
-      "approved": false
-    },
-    "NAS100:swing": {
-      "trades": 7,
-      "years": 3.88,
-      "trades_per_month": 0.15,
-      "win_rate": 42.9,
-      "tp1_rate": 14.3,
-      "tp2_rate": 14.3,
-      "tp3_rate": 0.0,
-      "expectancy_r": -0.029,
-      "total_r": -0.2,
-      "profit_factor": 0.94,
-      "max_dd_r": -1.1,
-      "max_dd_pct": -1.1,
-      "return_pct": -0.23,
-      "max_losing_streak": 2,
-      "per_year": {
-        "2022": {
-          "trades": 1,
-          "R": -1.0
-        },
-        "2023": {
-          "trades": 1,
-          "R": 1.73
-        },
-        "2024": {
-          "trades": 2,
-          "R": -0.28
-        },
-        "2025": {
-          "trades": 1,
-          "R": 0.45
-        },
-        "2026": {
-          "trades": 2,
-          "R": -1.1
-        }
-      },
-      "data_from": "2021-12-01",
-      "data_to": "2026-12-01",
-      "approved": false
-    },
-    "NAS100:scalp": {
-      "trades": 21,
-      "years": 2.25,
-      "trades_per_month": 0.78,
-      "win_rate": 42.9,
-      "tp1_rate": 33.3,
-      "tp2_rate": 19.0,
-      "tp3_rate": 14.3,
-      "expectancy_r": -0.141,
-      "total_r": -2.97,
-      "profit_factor": 0.73,
-      "max_dd_r": -6.71,
-      "max_dd_pct": -6.52,
-      "return_pct": -3.02,
-      "max_losing_streak": 5,
-      "per_year": {
-        "2024": {
-          "trades": 10,
-          "R": -3.68
-        },
-        "2025": {
-          "trades": 7,
-          "R": -1.6
+          "trades": 8,
+          "R": -0.19
         },
         "2026": {
           "trades": 4,
-          "R": 2.31
+          "R": -0.32
         }
       },
+      "approved": false,
+      "params": {
+        "tp_r": [
+          1.0,
+          2.0,
+          3.0
+        ],
+        "min_sl_atr": 1.0,
+        "adx_min": 15,
+        "mode": "breakout",
+        "rsi_pull": 45.0,
+        "breakout_n": 48,
+        "long_only": false
+      },
+      "split_date": "2025-10-02",
+      "in_sample": {
+        "trades": 9,
+        "win_rate": 77.8,
+        "profit_factor": 3.94,
+        "expectancy_r": 0.667,
+        "total_r": 6.0
+      },
+      "out_of_sample": {
+        "trades": 8,
+        "win_rate": 37.5,
+        "profit_factor": 0.43,
+        "expectancy_r": -0.303,
+        "total_r": -2.43
+      },
+      "variants_tested": 102,
+      "top5_passing_oos": 0,
       "data_from": "2024-01-04",
-      "data_to": "2026-12-01",
-      "approved": false
+      "data_to": "2026-12-01"
     },
     "BTCUSD:swing": {
       "trades": 16,
-      "years": 4.28,
-      "trades_per_month": 0.31,
-      "win_rate": 25.0,
-      "tp1_rate": 18.8,
-      "tp2_rate": 18.8,
-      "tp3_rate": 12.5,
-      "expectancy_r": -0.401,
-      "total_r": -6.41,
-      "profit_factor": 0.47,
-      "max_dd_r": -8.03,
-      "max_dd_pct": -7.76,
-      "return_pct": -6.31,
-      "max_losing_streak": 8,
+      "years": 3.15,
+      "trades_per_month": 0.42,
+      "win_rate": 37.5,
+      "tp1_rate": 37.5,
+      "tp2_rate": 25.0,
+      "tp3_rate": 25.0,
+      "expectancy_r": 0.364,
+      "total_r": 5.82,
+      "profit_factor": 1.64,
+      "max_dd_r": -4.06,
+      "max_dd_pct": -4.0,
+      "return_pct": 5.73,
+      "max_losing_streak": 5,
       "per_year": {
-        "2022": {
-          "trades": 2,
-          "R": -0.72
-        },
         "2023": {
           "trades": 4,
-          "R": 1.35
+          "R": 2.49
         },
         "2024": {
+          "trades": 8,
+          "R": -0.65
+        },
+        "2025": {
           "trades": 2,
           "R": -2.01
         },
-        "2025": {
-          "trades": 4,
-          "R": -4.02
-        },
         "2026": {
-          "trades": 4,
-          "R": -1.02
+          "trades": 2,
+          "R": 5.98
         }
       },
+      "approved": true,
+      "params": {
+        "tp_r": [
+          1.5,
+          3.0,
+          4.5
+        ],
+        "min_sl_atr": 1.0,
+        "adx_min": 15,
+        "mode": "breakout",
+        "rsi_pull": 45.0,
+        "breakout_n": 20,
+        "long_only": false
+      },
+      "split_date": "2024-12-01",
+      "in_sample": {
+        "trades": 11,
+        "win_rate": 36.4,
+        "profit_factor": 1.47,
+        "expectancy_r": 0.259,
+        "total_r": 2.85
+      },
+      "out_of_sample": {
+        "trades": 5,
+        "win_rate": 40.0,
+        "profit_factor": 1.98,
+        "expectancy_r": 0.594,
+        "total_r": 2.97
+      },
+      "variants_tested": 102,
+      "top5_passing_oos": 2,
       "data_from": "2021-12-01",
-      "data_to": "2026-12-01",
-      "approved": false
+      "data_to": "2026-12-01"
     },
     "BTCUSD:scalp": {
-      "trades": 50,
+      "trades": 32,
       "years": 1.91,
-      "trades_per_month": 2.19,
-      "win_rate": 52.0,
-      "tp1_rate": 44.0,
-      "tp2_rate": 24.0,
-      "tp3_rate": 20.0,
-      "expectancy_r": 0.021,
-      "total_r": 1.04,
-      "profit_factor": 1.05,
-      "max_dd_r": -6.29,
-      "max_dd_pct": -6.23,
-      "return_pct": 0.82,
-      "max_losing_streak": 6,
+      "trades_per_month": 1.4,
+      "win_rate": 56.2,
+      "tp1_rate": 50.0,
+      "tp2_rate": 25.0,
+      "tp3_rate": 15.6,
+      "expectancy_r": 0.2,
+      "total_r": 6.41,
+      "profit_factor": 1.53,
+      "max_dd_r": -3.37,
+      "max_dd_pct": -3.33,
+      "return_pct": 6.41,
+      "max_losing_streak": 3,
       "per_year": {
         "2025": {
-          "trades": 28,
-          "R": 2.3
+          "trades": 18,
+          "R": 4.73
         },
         "2026": {
-          "trades": 22,
-          "R": -1.26
+          "trades": 14,
+          "R": 1.68
         }
       },
+      "approved": false,
+      "params": {
+        "tp_r": [
+          1.0,
+          2.0,
+          3.0
+        ],
+        "min_sl_atr": 1.5,
+        "adx_min": 25,
+        "mode": "pullback",
+        "rsi_pull": 45,
+        "breakout_n": 20,
+        "long_only": false
+      },
+      "split_date": "2026-02-13",
+      "in_sample": {
+        "trades": 21,
+        "win_rate": 57.1,
+        "profit_factor": 1.86,
+        "expectancy_r": 0.306,
+        "total_r": 6.43
+      },
+      "out_of_sample": {
+        "trades": 11,
+        "win_rate": 54.5,
+        "profit_factor": 1.0,
+        "expectancy_r": -0.001,
+        "total_r": -0.02
+      },
+      "variants_tested": 102,
+      "top5_passing_oos": 1,
       "data_from": "2024-12-02",
-      "data_to": "2026-12-01",
-      "approved": false
+      "data_to": "2026-12-01"
     }
   }
 }
 
-📊 دراسة تاريخية (تحديث 2026-12-01T19:48+00:00)
+📊 دراسة تاريخية (تحديث 2026-12-01T19:50+00:00)
 
-XAUUSD swing — ❌ متوقف (لم يجتز الاختبار)
-  الفترة 2021-12-01 → 2026-12-01 | 7 صفقة (~0.18/شهر)
-  نجاح 57.1% | TP1 57.1% | TP2 42.9% | TP3 42.9%
-  PF 12.67 | متوسط 0.83R | مجموع 5.81R
-  أقصى تراجع -0.25R (-0.25% بمخاطرة 1%) | أطول خسائر متتالية 1
+XAUUSD swing — ✅ مُفعّل
+  الفترة 2021-12-01 → 2026-12-01 | 16 صفقة (~0.36/شهر)
+  نجاح 56.2% | TP1 43.8% | TP2 25.0% | TP3 12.5%
+  PF 4.94 | متوسط 0.72R | مجموع 11.52R
+  أقصى تراجع -2.31R (-2.3% بمخاطرة 1%) | أطول خسائر متتالية 4
+  اختبار على فترة لم يرها النظام (بعد 2024-11-29): 8 صفقة، PF 3.16
 
 XAUUSD scalp — ❌ متوقف (لم يجتز الاختبار)
-  الفترة 2024-07-11 → 2026-12-01 | 50 صفقة (~1.92/شهر)
-  نجاح 42.0% | TP1 34.0% | TP2 14.0% | TP3 8.0%
-  PF 0.6 | متوسط -0.213R | مجموع -10.65R
-  أقصى تراجع -12.12R (-11.59% بمخاطرة 1%) | أطول خسائر متتالية 4
+  الفترة 2024-07-11 → 2026-12-01 | 197 صفقة (~7.93/شهر)
+  نجاح 52.8% | TP1 51.8% | TP2 38.1% | TP3 31.0%
+  PF 1.15 | متوسط 0.073R | مجموع 14.46R
+  أقصى تراجع -10.23R (-9.83% بمخاطرة 1%) | أطول خسائر متتالية 7
+  اختبار على فترة لم يرها النظام (بعد 2025-12-12): 38 صفقة، PF 0.82
 
-NAS100 swing — ❌ متوقف (لم يجتز الاختبار)
-  الفترة 2021-12-01 → 2026-12-01 | 7 صفقة (~0.15/شهر)
-  نجاح 42.9% | TP1 14.3% | TP2 14.3% | TP3 0.0%
-  PF 0.94 | متوسط -0.029R | مجموع -0.2R
-  أقصى تراجع -1.1R (-1.1% بمخاطرة 1%) | أطول خسائر متتالية 2
+NAS100 swing — ✅ مُفعّل
+  الفترة 2021-12-01 → 2026-12-01 | 39 صفقة (~0.92/شهر)
+  نجاح 51.3% | TP1 51.3% | TP2 33.3% | TP3 15.4%
+  PF 1.89 | متوسط 0.437R | مجموع 17.05R
+  أقصى تراجع -5.79R (-5.69% بمخاطرة 1%) | أطول خسائر متتالية 5
+  اختبار على فترة لم يرها النظام (بعد 2024-11-29): 21 صفقة، PF 1.46
 
 NAS100 scalp — ❌ متوقف (لم يجتز الاختبار)
-  الفترة 2024-01-04 → 2026-12-01 | 21 صفقة (~0.78/شهر)
-  نجاح 42.9% | TP1 33.3% | TP2 19.0% | TP3 14.3%
-  PF 0.73 | متوسط -0.141R | مجموع -2.97R
-  أقصى تراجع -6.71R (-6.52% بمخاطرة 1%) | أطول خسائر متتالية 5
+  الفترة 2024-01-04 → 2026-12-01 | 17 صفقة (~0.69/شهر)
+  نجاح 58.8% | TP1 47.1% | TP2 23.5% | TP3 5.9%
+  PF 1.57 | متوسط 0.21R | مجموع 3.58R
+  أقصى تراجع -3.11R (-3.08% بمخاطرة 1%) | أطول خسائر متتالية 2
+  اختبار على فترة لم يرها النظام (بعد 2025-10-02): 8 صفقة، PF 0.43
 
-BTCUSD swing — ❌ متوقف (لم يجتز الاختبار)
-  الفترة 2021-12-01 → 2026-12-01 | 16 صفقة (~0.31/شهر)
-  نجاح 25.0% | TP1 18.8% | TP2 18.8% | TP3 12.5%
-  PF 0.47 | متوسط -0.401R | مجموع -6.41R
-  أقصى تراجع -8.03R (-7.76% بمخاطرة 1%) | أطول خسائر متتالية 8
+BTCUSD swing — ✅ مُفعّل
+  الفترة 2021-12-01 → 2026-12-01 | 16 صفقة (~0.42/شهر)
+  نجاح 37.5% | TP1 37.5% | TP2 25.0% | TP3 25.0%
+  PF 1.64 | متوسط 0.364R | مجموع 5.82R
+  أقصى تراجع -4.06R (-4.0% بمخاطرة 1%) | أطول خسائر متتالية 5
+  اختبار على فترة لم يرها النظام (بعد 2024-12-01): 5 صفقة، PF 1.98
 
 BTCUSD scalp — ❌ متوقف (لم يجتز الاختبار)
-  الفترة 2024-12-02 → 2026-12-01 | 50 صفقة (~2.19/شهر)
-  نجاح 52.0% | TP1 44.0% | TP2 24.0% | TP3 20.0%
-  PF 1.05 | متوسط 0.021R | مجموع 1.04R
-  أقصى تراجع -6.29R (-6.23% بمخاطرة 1%) | أطول خسائر متتالية 6
+  الفترة 2024-12-02 → 2026-12-01 | 32 صفقة (~1.4/شهر)
+  نجاح 56.2% | TP1 50.0% | TP2 25.0% | TP3 15.6%
+  PF 1.53 | متوسط 0.2R | مجموع 6.41R
+  أقصى تراجع -3.37R (-3.33% بمخاطرة 1%) | أطول خسائر متتالية 3
+  اختبار على فترة لم يرها النظام (بعد 2026-02-13): 11 صفقة، PF 1.0
 
 النتائج الماضية لا تضمن المستقبل.
