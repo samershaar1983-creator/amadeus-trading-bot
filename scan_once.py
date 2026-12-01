@@ -47,6 +47,7 @@ def subscribers() -> list:
     return subs
 
 
+print("bot:", requests.get(f"{API}/getMe", timeout=20).json().get("result", {}).get("username"))
 TARGETS = []
 for t in [CHAT] + subscribers():
     if t and str(t) not in [str(x) for x in TARGETS]:
