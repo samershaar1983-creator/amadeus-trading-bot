@@ -9,13 +9,18 @@ log = logging.getLogger(__name__)
 
 
 def download(ticker: str, interval: str, period: str) -> pd.DataFrame:
-    df = yf.download(ticker, interval=interval, period=period, auto_adjust=False,
-                     progress=False, threads=False)
+    kw = {"period": period}
+    if period.endswith("y") and period not in ("1y", "2y", "5y", "10y"):
+        kw = {"start": (datetime.now(timezone.utc) - timedelta(days=int(period[:-1]) * 366)).strftime("%Y-%m-%d")}
+    df = yf.download(ticker, interval=interval, auto_adjust=False, progress=False, threads=False, **kw)
     if df is None or df.empty:
         raise RuntimeError(f"No data for {ticker} {interval}")
     if isinstance(df.columns, pd.MultiIndex):
         df.columns = df.columns.get_level_values(0)
-    df = df[["Open", "High", "Low", "Close"]].dropna()
+    if "Volume" not in df.columns:
+        df["Volume"] = 0.0
+    df = df[["Open", "High", "Low", "Close", "Volume"]].dropna(subset=["Open", "High", "Low", "Close"])
+    df["Volume"] = df["Volume"].fillna(0.0)
     df = df[(df["High"] >= df["Low"]) & (df["Close"] > 0)]
     if df.index.tz is None:
         df.index = df.index.tz_localize("UTC")

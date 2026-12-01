@@ -88,6 +88,7 @@ def summarize(trades: pd.DataFrame, risk_pct: float = 1.0) -> dict:
         "tp2_rate": round(100 * (trades["tp_hit"] >= 2).mean(), 1),
         "tp3_rate": round(100 * (trades["tp_hit"] >= 3).mean(), 1),
         "expectancy_r": round(float(r.mean()), 3),
+        "t_stat": round(float(r.mean() / (r.std(ddof=1) / math.sqrt(len(r)))), 2) if len(r) > 2 and r.std(ddof=1) > 0 else 0.0,
         "total_r": round(float(r.sum()), 2),
         "profit_factor": round(pf, 2) if math.isfinite(pf) else 99.0,
         "max_dd_r": round(dd_r, 2),

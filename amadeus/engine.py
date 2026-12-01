@@ -6,7 +6,7 @@ from pathlib import Path
 
 from dataclasses import replace
 
-from .research import study
+from .research import FAMILIES, FAMILY_AR, study
 from .config import INSTRUMENTS, NEWS_BLACKOUT_MIN, QUALITY_GATE, STYLES
 from .data import download, drop_open_candle
 from .news import in_blackout
@@ -27,25 +27,26 @@ def passes_gate(s: dict) -> bool:
 def full_backtest(save_trades: bool = True) -> dict:
     out = {"generated_at": datetime.now(timezone.utc).isoformat(timespec="minutes"), "setups": {}}
     for key, inst in INSTRUMENTS.items():
-        daily = download(inst.ticker, "1d", "5y")
+        daily = download(inst.ticker, "1d", STYLES["swing"].period)
         bias = daily_bias(daily)
         for style, sp in STYLES.items():
             df = daily if style == "swing" else download(inst.ticker, sp.interval, sp.period)
-            s, _, trades = study(df, inst, sp, bias=bias if style == "scalp" else None)
-            s["data_from"] = str(df.index[0].date())
-            s["data_to"] = str(df.index[-1].date())
-            out["setups"][f"{key}:{style}"] = s
-            log.info("%s %s -> %s", key, style, {k: s.get(k) for k in ("trades", "win_rate", "profit_factor", "expectancy_r", "approved")})
-            if save_trades and not trades.empty:
-                (ROOT / "results").mkdir(exist_ok=True)
-                trades.to_csv(ROOT / "results" / f"trades_{key}_{style}.csv", index=False)
+            for fam in FAMILIES:
+                s, _, trades = study(df, inst, sp, bias=bias if style == "scalp" else None, family=fam)
+                s["data_from"] = str(trades["entry_time"].iloc[0].date()) if not trades.empty else str(df.index[0].date())
+                s["data_to"] = str(df.index[-1].date())
+                out["setups"][f"{key}:{style}:{fam}"] = s
+                log.info("%s %s %s -> %s", key, style, fam, {k: s.get(k) for k in ("trades", "win_rate", "profit_factor", "expectancy_r", "approved")})
+                if save_trades and not trades.empty:
+                    (ROOT / "results").mkdir(exist_ok=True)
+                    trades.to_csv(ROOT / "results" / f"trades_{key}_{style}_{fam}.csv", index=False)
     RESULTS.parent.mkdir(exist_ok=True)
     RESULTS.write_text(json.dumps(out, indent=2, ensure_ascii=False))
     return out
 
 
-def params_for(key: str, style: str, results: dict):
-    p = results.get("setups", {}).get(f"{key}:{style}", {}).get("params")
+def params_for(key: str, style: str, results: dict, family: str = "trend"):
+    p = results.get("setups", {}).get(f"{key}:{style}:{family}", {}).get("params")
     if not p:
         return STYLES[style]
     p = dict(p)
@@ -68,18 +69,27 @@ def scan(results: dict | None = None, ignore_news: bool = False) -> tuple[list, 
         notes.append(f"⛔ لا صفقات جديدة: خبر قوي قريب ({ev['title']})")
         return signals, notes
     for key, inst in INSTRUMENTS.items():
-        styles = [s for s in STYLES if results["setups"].get(f"{key}:{s}", {}).get("approved")]
-        if not styles:
+        combos = [(s, fam) for s in STYLES for fam in FAMILIES
+                  if results["setups"].get(f"{key}:{s}:{fam}", {}).get("approved")]
+        if not combos:
             continue
         try:
             daily = drop_open_candle(download(inst.ticker, "1d", "2y"), "1d")
             bias = daily_bias(daily)
-            for style in styles:
-                sp = params_for(key, style, results)
-                df = daily if style == "swing" else drop_open_candle(download(inst.ticker, "1h", "60d"), "1h")
+            hourly = None
+            seen = set()
+            for style, fam in combos:
+                sp = params_for(key, style, results, fam)
+                if style == "scalp" and hourly is None:
+                    hourly = drop_open_candle(download(inst.ticker, "1h", "60d"), "1h")
+                df = daily if style == "swing" else hourly
                 d = compute_signals(df, inst, sp, bias=bias if style == "scalp" else None)
                 if len(d) and d["signal"].iloc[-1] != 0:
-                    signals.append(build_signal(d, len(d) - 1, inst, sp))
+                    sig = build_signal(d, len(d) - 1, inst, sp)
+                    sig.family = fam
+                    if (style, sig.direction) not in seen:   # one message per setup/direction
+                        seen.add((style, sig.direction))
+                        signals.append(sig)
         except Exception as exc:
             log.exception("scan failed for %s", key)
             notes.append(f"⚠️ تعذر جلب بيانات {key}: {exc}")
@@ -93,8 +103,9 @@ def fmt_price(x: float, digits: int) -> str:
 def format_signal(sig, capital: float, risk_pct: float, results: dict | None = None) -> str:
     inst = INSTRUMENTS[sig.instrument]
     results = results or load_results()
-    sp = params_for(sig.instrument, sig.style, results)
-    st = results["setups"].get(f"{sig.instrument}:{sig.style}", {})
+    fam = getattr(sig, "family", "trend")
+    sp = params_for(sig.instrument, sig.style, results, fam)
+    st = results["setups"].get(f"{sig.instrument}:{sig.style}:{fam}", {})
     size = lot_size(capital, risk_pct, sig.sl_dist, inst)
     p = lambda x: fmt_price(x, inst.digits)
     style_ar = "سوينغ Swing (أيام)" if sig.style == "swing" else "سكالب Scalp (ساعات)"
@@ -102,12 +113,15 @@ def format_signal(sig, capital: float, risk_pct: float, results: dict | None = N
         f"🎯 *Amadeus — صفقة {inst.name_ar} {inst.key}*",
         f"النوع: {style_ar}",
         f"الاتجاه: {sig.side_ar}",
+        f"الاستراتيجية: {FAMILY_AR.get(fam, fam)}",
         "",
         f"💵 الدخول: `{p(sig.entry)}`",
         f"🛑 وقف الخسارة: `{p(sig.sl)}`  (مسافة {p(sig.sl_dist)})",
     ]
     for n, (tp, r) in enumerate(zip(sig.tps, sp.tp_r), 1):
         lines.append(f"✅ TP{n}: `{p(tp)}`  ({r:g}R)")
+    if sig.reasons:
+        lines += ["", "🔍 *ليش هالصفقة:*"] + [f"• {r}" for r in sig.reasons]
     lines += [
         "",
         f"📦 حجم اللوت: *{size['lots']:g} lot*  (رأس مال {capital:,.0f}$، مخاطرة {risk_pct:g}%)",
@@ -140,7 +154,10 @@ def format_stats(results: dict | None = None) -> str:
         return "لا توجد نتائج دراسة بعد. شغّل /backtest"
     lines = [f"📊 *دراسة تاريخية* (تحديث {results.get('generated_at', '?')})", ""]
     for k, s in results["setups"].items():
-        inst, style = k.split(":")
+        parts = k.split(":")
+        inst, style = parts[0], parts[1]
+        if len(parts) > 2:
+            style = f"{style} — {FAMILY_AR.get(parts[2], parts[2])}"
         badge = "✅ مُفعّل" if s.get("approved") else "❌ متوقف (لم يجتز الاختبار)"
         if not s.get("trades"):
             lines.append(f"*{inst} {style}*: لا صفقات — {badge}")
@@ -151,7 +168,7 @@ def format_stats(results: dict | None = None) -> str:
             f"  نجاح {s['win_rate']}% | TP1 {s['tp1_rate']}% | TP2 {s['tp2_rate']}% | TP3 {s['tp3_rate']}%",
             f"  PF {s['profit_factor']} | متوسط {s['expectancy_r']}R | مجموع {s['total_r']}R",
             f"  أقصى تراجع {s['max_dd_r']}R ({s['max_dd_pct']}% بمخاطرة 1%) | أطول خسائر متتالية {s['max_losing_streak']}",
-            *( [f"  اختبار على فترة لم يرها النظام (بعد {s['split_date']}): {s['out_of_sample'].get('trades') or 0} صفقة، PF {s['out_of_sample'].get('profit_factor', '-')}"] if s.get('out_of_sample') else [] ),
+            *( [f"  اختبار على فترات لم يرها النظام (بعد {s['split_date']}): {s['out_of_sample'].get('trades') or 0} صفقة، PF {s['out_of_sample'].get('profit_factor', '-')}، متوسط {s['out_of_sample'].get('expectancy_r', '-')}R"] if s.get('out_of_sample') else [] ),
             "",
         ]
     lines.append("النتائج الماضية لا تضمن المستقبل.")
