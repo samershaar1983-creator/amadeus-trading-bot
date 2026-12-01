@@ -14,13 +14,51 @@ from amadeus import engine, news
 
 load_dotenv()
 TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
-CHAT = os.environ["TELEGRAM_CHAT_ID"]
+CHAT = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
 CAPITAL = float(os.environ.get("DEFAULT_CAPITAL", 1000))
 RISK = float(os.environ.get("DEFAULT_RISK_PCT", 1))
 SENT = Path("state/sent.json")
+SUBS = Path("state/subscribers.json")
+API = f"https://api.telegram.org/bot{TOKEN}"
+
+
+NEW = []
+
+
+def subscribers() -> list:
+    """Chats that pressed Start on the bot (so a wrong TELEGRAM_CHAT_ID can't block delivery)."""
+    subs = json.loads(SUBS.read_text()) if SUBS.exists() else []
+    try:
+        ups = requests.get(f"{API}/getUpdates", timeout=20).json().get("result", [])
+        for u in ups:
+            m = u.get("message") or {}
+            chat = m.get("chat") or {}
+            if chat.get("type") == "private" and (m.get("text") or "").startswith("/start"):
+                if chat["id"] not in subs:
+                    subs.append(chat["id"])
+                    NEW.append(chat["id"])
+                    print("new subscriber")
+        if ups:  # acknowledge processed updates
+            requests.get(f"{API}/getUpdates", params={"offset": ups[-1]["update_id"] + 1}, timeout=20)
+    except Exception as exc:
+        print("getUpdates failed:", exc)
+    SUBS.parent.mkdir(exist_ok=True)
+    SUBS.write_text(json.dumps(subs))
+    return subs
+
+
+TARGETS = []
+for t in [CHAT] + subscribers():
+    if t and str(t) not in [str(x) for x in TARGETS]:
+        TARGETS.append(t)
 
 
 def tg(text):
+    for chat in TARGETS:
+        _send(chat, text)
+
+
+def _send(CHAT, text):
     r = requests.post(f"https://api.telegram.org/bot{TOKEN}/sendMessage",
                       json={"chat_id": CHAT, "text": text, "parse_mode": "Markdown"}, timeout=20)
     if not r.ok:
@@ -29,10 +67,10 @@ def tg(text):
     print("telegram:", r.status_code, r.json().get("description", "ok"))
 
 
-if os.environ.get("SEND_TEST") == "true":
+if os.environ.get("SEND_TEST") == "true" or NEW:
     res = engine.load_results()
     on = [k for k, v in res.get("setups", {}).items() if v.get("approved")]
-    tg("✅ *Amadeus trading bot* متصل وشغال.\n\n"
+    (tg if os.environ.get("SEND_TEST") == "true" else (lambda t: [_send(c, t) for c in NEW]))("✅ *Amadeus trading bot* متصل وشغال.\n\n"
        f"الإعدادات المفعّلة حالياً: {', '.join(on) or 'لا شيء'}\n"
        f"رأس المال: {CAPITAL:,.0f}$ | المخاطرة: {RISK:g}%\n"
        "رح يفحص السوق كل ساعة ويبعتلك بس الصفقات المثبتة وتنبيهات الأخبار القوية.\n\n"

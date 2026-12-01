@@ -24,7 +24,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Skip when Telegram secrets are missing
         id: check
-        run: if [ -z "$TELEGRAM_BOT_TOKEN" ] || [ -z "$TELEGRAM_CHAT_ID" ]; then echo "::warning::Telegram secrets missing"; echo "skip=1" >> $GITHUB_OUTPUT; fi
+        run: if [ -z "$TELEGRAM_BOT_TOKEN" ]; then echo "::warning::Telegram secrets missing"; echo "skip=1" >> $GITHUB_OUTPUT; fi
       - uses: actions/setup-python@v5
         if: steps.check.outputs.skip != '1'
         with:
