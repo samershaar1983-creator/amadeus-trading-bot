@@ -165,6 +165,7 @@ class TradeSignal:
     rsi: float
     reasons: tuple = ()
     family: str = "trend"
+    tier: str = "A"
 
     @property
     def side_ar(self):

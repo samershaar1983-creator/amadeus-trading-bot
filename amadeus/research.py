@@ -116,9 +116,12 @@ def study(df, inst, base, bias=None, family="trend"):
                     and wf_s.get("t_stat", 0) >= 1.5
                     and full["trades"] >= QUALITY_GATE["min_trades"]
                     and full["profit_factor"] >= QUALITY_GATE["min_profit_factor"])
+    tier_b = bool(not approved and pb and wf_s.get("trades", 0) >= 10
+                  and wf_s.get("profit_factor", 0) >= 1.1 and wf_s.get("expectancy_r", -1) >= 0.05)
     res = dict(full)
     res.update({
         "approved": approved,
+        "tier_b": tier_b,   # positive on unseen data but NOT statistically convincing
         "params": params_of(sp),
         "split_date": str(c50.date()),
         "out_of_sample": {k: wf_s.get(k) for k in KEYS},

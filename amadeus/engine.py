@@ -68,7 +68,7 @@ def load_results() -> dict:
     return {"setups": {}}
 
 
-def scan(results: dict | None = None, ignore_news: bool = False) -> tuple[list, list]:
+def scan(results: dict | None = None, ignore_news: bool = False, include_b: bool = False) -> tuple[list, list]:
     """Return (signals, notes). Only setups that passed the backtest gate are scanned."""
     results = results or load_results()
     signals, notes = [], []
@@ -77,8 +77,10 @@ def scan(results: dict | None = None, ignore_news: bool = False) -> tuple[list, 
         notes.append(f"⛔ لا صفقات جديدة: خبر قوي قريب ({ev['title']})")
         return signals, notes
     for key, inst in INSTRUMENTS.items():
+        def ok(st):
+            return st.get("approved") or (include_b and st.get("tier_b"))
         combos = [(s, fam) for s in STYLES for fam in FAMILIES
-                  if results["setups"].get(f"{key}:{s}:{fam}", {}).get("approved")]
+                  if ok(results["setups"].get(f"{key}:{s}:{fam}", {}))]
         if not combos:
             continue
         try:
@@ -95,6 +97,7 @@ def scan(results: dict | None = None, ignore_news: bool = False) -> tuple[list, 
                 if len(d) and d["signal"].iloc[-1] != 0:
                     sig = build_signal(d, len(d) - 1, inst, sp)
                     sig.family = fam
+                    sig.tier = "A" if results["setups"][f"{key}:{style}:{fam}"].get("approved") else "B"
                     if (style, sig.direction) not in seen:   # one message per setup/direction
                         seen.add((style, sig.direction))
                         signals.append(sig)
@@ -114,11 +117,16 @@ def format_signal(sig, capital: float, risk_pct: float, results: dict | None = N
     fam = getattr(sig, "family", "trend")
     sp = params_for(sig.instrument, sig.style, results, fam)
     st = results["setups"].get(f"{sig.instrument}:{sig.style}:{fam}", {})
+    tier_b = getattr(sig, "tier", "A") == "B"
+    if tier_b:
+        risk_pct = risk_pct / 2   # unproven setup: half risk
     size = lot_size(capital, risk_pct, sig.sl_dist, inst)
     p = lambda x: fmt_price(x, inst.digits)
     style_ar = "سوينغ Swing (أيام)" if sig.style == "swing" else "سكالب Scalp (ساعات)"
+    head = (f"👀 *Amadeus — فرصة للمراقبة {inst.name_ar} {inst.key}*\n⚠️ إعداد غير مثبت إحصائياً: المخاطرة نصّ المعتاد، أو جربها على حساب تجريبي"
+            if tier_b else f"🎯 *Amadeus — صفقة {inst.name_ar} {inst.key}* (مثبتة ✅)")
     lines = [
-        f"🎯 *Amadeus — صفقة {inst.name_ar} {inst.key}*",
+        head,
         f"النوع: {style_ar}",
         f"الاتجاه: {sig.side_ar}",
         f"الاستراتيجية: {FAMILY_AR.get(fam, fam)}",
@@ -166,7 +174,8 @@ def format_stats(results: dict | None = None) -> str:
         inst, style = parts[0], parts[1]
         if len(parts) > 2:
             style = f"{style} — {FAMILY_AR.get(parts[2], parts[2])}"
-        badge = "✅ مُفعّل" if s.get("approved") else "❌ متوقف (لم يجتز الاختبار)"
+        badge = ("✅ مُفعّل" if s.get("approved") else
+                 "👀 مراقبة (إيجابي بس غير مثبت)" if s.get("tier_b") else "❌ متوقف (لم يجتز الاختبار)")
         if not s.get("trades"):
             lines.append(f"*{inst} {style}*: لا صفقات — {badge}")
             continue

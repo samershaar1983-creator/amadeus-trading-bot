@@ -84,7 +84,8 @@ if os.environ.get("SEND_TEST") == "true" or NEW:
        "⚠️ لا يوجد ضمان للربح. جرّب على حساب تجريبي أولاً.")
 
 sent = json.loads(SENT.read_text()) if SENT.exists() else []
-sigs, _ = engine.scan()
+# SIGNAL_TIER=all also sends the lower-confidence "watchlist" setups (half risk). Default: proven only.
+sigs, _ = engine.scan(include_b=os.environ.get("SIGNAL_TIER", "proven").lower() == "all")
 for s in sigs:
     if s.uid not in sent:
         tg(engine.format_signal(s, CAPITAL, RISK))

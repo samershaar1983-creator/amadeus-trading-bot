@@ -20,6 +20,7 @@ jobs:
       DEFAULT_CAPITAL: ${{ vars.DEFAULT_CAPITAL || '1000' }}
       DEFAULT_RISK_PCT: ${{ vars.DEFAULT_RISK_PCT || '1' }}
       SEND_TEST: ${{ inputs.test }}
+      SIGNAL_TIER: ${{ vars.SIGNAL_TIER || 'proven' }}
     steps:
       - uses: actions/checkout@v4
       - name: Skip when Telegram secrets are missing
