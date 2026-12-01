@@ -10,7 +10,7 @@ log = logging.getLogger(__name__)
 
 def download(ticker: str, interval: str, period: str) -> pd.DataFrame:
     kw = {"period": period}
-    if period.endswith("y") and period not in ("1y", "2y", "5y", "10y"):
+    if period.endswith("y") and period not in ("1y", "2y", "5y", "10y"):  # e.g. "16y"
         kw = {"start": (datetime.now(timezone.utc) - timedelta(days=int(period[:-1]) * 366)).strftime("%Y-%m-%d")}
     df = yf.download(ticker, interval=interval, auto_adjust=False, progress=False, threads=False, **kw)
     if df is None or df.empty:

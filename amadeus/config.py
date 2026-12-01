@@ -49,8 +49,8 @@ class StyleParams:
 
 
 STYLES = {
-    # Swing: daily candles. 6 years are downloaded: ~1 year warms up EMA200, 5 years are traded
-    "swing": StyleParams("swing", "1d", "6y", tp_r=(1.0, 2.0, 3.0), max_bars=30),
+    # Swing: daily candles, ~15 years traded (more history = fewer lucky results)
+    "swing": StyleParams("swing", "1d", "16y", tp_r=(1.0, 2.0, 3.0), max_bars=30),
     # Scalp/intraday: 1h candles. Yahoo only serves ~730 days of hourly data,
     # so the scalp backtest covers 2 years (the daily trend filter still uses 5y).
     "scalp": StyleParams("scalp", "1h", "730d", tp_r=(1.0, 1.5, 2.0), max_bars=24,
