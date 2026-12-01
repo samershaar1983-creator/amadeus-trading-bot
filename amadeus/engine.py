@@ -62,6 +62,22 @@ def params_for(key: str, style: str, results: dict, family: str = "trend"):
     return replace(STYLES[style], **p)
 
 
+def tier_of(st: dict) -> str | None:
+    """A = proven, B = positive on unseen data but not convincing,
+    C = experimental: barely positive / very few unseen trades. Setups that LOST on unseen data are never sent."""
+    if st.get("approved"):
+        return "A"
+    if st.get("tier_b"):
+        return "B"
+    o = st.get("out_of_sample") or {}
+    if (o.get("trades") or 0) >= 3 and (o.get("expectancy_r") or -1) > 0:
+        return "C"
+    return None
+
+
+RISK_FACTOR = {"A": 1.0, "B": 0.5, "C": 0.25}
+
+
 def load_results() -> dict:
     if RESULTS.exists():
         return json.loads(RESULTS.read_text())
@@ -78,7 +94,8 @@ def scan(results: dict | None = None, ignore_news: bool = False, include_b: bool
         return signals, notes
     for key, inst in INSTRUMENTS.items():
         def ok(st):
-            return st.get("approved") or (include_b and st.get("tier_b"))
+            t = tier_of(st)
+            return t == "A" or (include_b and t in ("B", "C"))
         combos = [(s, fam) for s in STYLES for fam in FAMILIES
                   if ok(results["setups"].get(f"{key}:{s}:{fam}", {}))]
         if not combos:
@@ -97,7 +114,7 @@ def scan(results: dict | None = None, ignore_news: bool = False, include_b: bool
                 if len(d) and d["signal"].iloc[-1] != 0:
                     sig = build_signal(d, len(d) - 1, inst, sp)
                     sig.family = fam
-                    sig.tier = "A" if results["setups"][f"{key}:{style}:{fam}"].get("approved") else "B"
+                    sig.tier = tier_of(results["setups"][f"{key}:{style}:{fam}"])
                     if (style, sig.direction) not in seen:   # one message per setup/direction
                         seen.add((style, sig.direction))
                         signals.append(sig)
@@ -117,13 +134,15 @@ def format_signal(sig, capital: float, risk_pct: float, results: dict | None = N
     fam = getattr(sig, "family", "trend")
     sp = params_for(sig.instrument, sig.style, results, fam)
     st = results["setups"].get(f"{sig.instrument}:{sig.style}:{fam}", {})
-    tier_b = getattr(sig, "tier", "A") == "B"
-    if tier_b:
-        risk_pct = risk_pct / 2   # unproven setup: half risk
+    tier = getattr(sig, "tier", "A")
+    tier_b = tier != "A"
+    risk_pct = risk_pct * RISK_FACTOR.get(tier, 1.0)   # unproven setups risk less
     size = lot_size(capital, risk_pct, sig.sl_dist, inst)
     p = lambda x: fmt_price(x, inst.digits)
     style_ar = "سوينغ Swing (أيام)" if sig.style == "swing" else "سكالب Scalp (ساعات)"
-    head = (f"👀 *Amadeus — فرصة للمراقبة {inst.name_ar} {inst.key}*\n⚠️ إعداد غير مثبت إحصائياً: المخاطرة نصّ المعتاد، أو جربها على حساب تجريبي"
+    head = (f"🧪 *Amadeus — صفقة تجريبية {inst.name_ar} {inst.key}*\n⚠️ إعداد ضعيف الإثبات: المخاطرة ربع المعتاد، والأفضل على حساب تجريبي"
+            if tier == "C" else
+            f"👀 *Amadeus — فرصة للمراقبة {inst.name_ar} {inst.key}*\n⚠️ إعداد غير مثبت إحصائياً: المخاطرة نصّ المعتاد، أو جربها على حساب تجريبي"
             if tier_b else f"🎯 *Amadeus — صفقة {inst.name_ar} {inst.key}* (مثبتة ✅)")
     lines = [
         head,
@@ -174,8 +193,8 @@ def format_stats(results: dict | None = None) -> str:
         inst, style = parts[0], parts[1]
         if len(parts) > 2:
             style = f"{style} — {FAMILY_AR.get(parts[2], parts[2])}"
-        badge = ("✅ مُفعّل" if s.get("approved") else
-                 "👀 مراقبة (إيجابي بس غير مثبت)" if s.get("tier_b") else "❌ متوقف (لم يجتز الاختبار)")
+        badge = {"A": "✅ مُفعّل", "B": "👀 مراقبة (إيجابي بس غير مثبت)",
+                 "C": "🧪 تجريبي (ربع المخاطرة)"}.get(tier_of(s), "❌ متوقف (خسر بالفترات اللي ما شافها)")
         if not s.get("trades"):
             lines.append(f"*{inst} {style}*: لا صفقات — {badge}")
             continue
