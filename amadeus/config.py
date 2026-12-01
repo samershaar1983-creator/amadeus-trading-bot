@@ -37,6 +37,10 @@ class StyleParams:
     min_sl_atr: float = 1.0
     max_sl_atr: float = 3.0
     adx_min: float = 20.0
+    mode: str = "pullback"   # pullback | breakout | meanrev
+    rsi_pull: float = 45.0    # pullback depth (RSI must cool below this)
+    breakout_n: int = 20      # breakout lookback
+    long_only: bool = False
 
 
 STYLES = {

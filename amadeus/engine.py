@@ -4,7 +4,9 @@ import logging
 from datetime import datetime, timezone
 from pathlib import Path
 
-from .backtest import run_backtest, summarize
+from dataclasses import replace
+
+from .research import study
 from .config import INSTRUMENTS, NEWS_BLACKOUT_MIN, QUALITY_GATE, STYLES
 from .data import download, drop_open_candle
 from .news import in_blackout
@@ -29,12 +31,9 @@ def full_backtest(save_trades: bool = True) -> dict:
         bias = daily_bias(daily)
         for style, sp in STYLES.items():
             df = daily if style == "swing" else download(inst.ticker, sp.interval, sp.period)
-            d = compute_signals(df, inst, sp, bias=bias if style == "scalp" else None)
-            trades = run_backtest(d, inst, sp)
-            s = summarize(trades)
+            s, _, trades = study(df, inst, sp, bias=bias if style == "scalp" else None)
             s["data_from"] = str(df.index[0].date())
             s["data_to"] = str(df.index[-1].date())
-            s["approved"] = passes_gate(s)
             out["setups"][f"{key}:{style}"] = s
             log.info("%s %s -> %s", key, style, {k: s.get(k) for k in ("trades", "win_rate", "profit_factor", "expectancy_r", "approved")})
             if save_trades and not trades.empty:
@@ -43,6 +42,15 @@ def full_backtest(save_trades: bool = True) -> dict:
     RESULTS.parent.mkdir(exist_ok=True)
     RESULTS.write_text(json.dumps(out, indent=2, ensure_ascii=False))
     return out
+
+
+def params_for(key: str, style: str, results: dict):
+    p = results.get("setups", {}).get(f"{key}:{style}", {}).get("params")
+    if not p:
+        return STYLES[style]
+    p = dict(p)
+    p["tp_r"] = tuple(p["tp_r"])
+    return replace(STYLES[style], **p)
 
 
 def load_results() -> dict:
@@ -67,7 +75,7 @@ def scan(results: dict | None = None, ignore_news: bool = False) -> tuple[list, 
             daily = drop_open_candle(download(inst.ticker, "1d", "2y"), "1d")
             bias = daily_bias(daily)
             for style in styles:
-                sp = STYLES[style]
+                sp = params_for(key, style, results)
                 df = daily if style == "swing" else drop_open_candle(download(inst.ticker, "1h", "60d"), "1h")
                 d = compute_signals(df, inst, sp, bias=bias if style == "scalp" else None)
                 if len(d) and d["signal"].iloc[-1] != 0:
@@ -84,8 +92,8 @@ def fmt_price(x: float, digits: int) -> str:
 
 def format_signal(sig, capital: float, risk_pct: float, results: dict | None = None) -> str:
     inst = INSTRUMENTS[sig.instrument]
-    sp = STYLES[sig.style]
     results = results or load_results()
+    sp = params_for(sig.instrument, sig.style, results)
     st = results["setups"].get(f"{sig.instrument}:{sig.style}", {})
     size = lot_size(capital, risk_pct, sig.sl_dist, inst)
     p = lambda x: fmt_price(x, inst.digits)
@@ -143,6 +151,7 @@ def format_stats(results: dict | None = None) -> str:
             f"  نجاح {s['win_rate']}% | TP1 {s['tp1_rate']}% | TP2 {s['tp2_rate']}% | TP3 {s['tp3_rate']}%",
             f"  PF {s['profit_factor']} | متوسط {s['expectancy_r']}R | مجموع {s['total_r']}R",
             f"  أقصى تراجع {s['max_dd_r']}R ({s['max_dd_pct']}% بمخاطرة 1%) | أطول خسائر متتالية {s['max_losing_streak']}",
+            *( [f"  اختبار على فترة لم يرها النظام (بعد {s['split_date']}): {s['out_of_sample'].get('trades') or 0} صفقة، PF {s['out_of_sample'].get('profit_factor', '-')}"] if s.get('out_of_sample') else [] ),
             "",
         ]
     lines.append("النتائج الماضية لا تضمن المستقبل.")

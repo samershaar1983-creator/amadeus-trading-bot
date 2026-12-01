@@ -26,6 +26,11 @@ from .indicators import add_indicators
 LOOKBACK = 5
 
 
+def _rsi2(close: pd.Series) -> pd.Series:
+    from .indicators import rsi
+    return rsi(close, 2)
+
+
 def daily_bias(daily: pd.DataFrame) -> pd.Series:
     """+1 bullish, -1 bearish, 0 neutral per day (uses only closed days)."""
     d = add_indicators(daily)
@@ -47,14 +52,28 @@ def compute_signals(df: pd.DataFrame, inst: Instrument, sp: StyleParams,
     touch_long = (l.rolling(LOOKBACK).min() <= d["ema20"] + 0.25 * d["atr"])
     touch_short = (h.rolling(LOOKBACK).max() >= d["ema20"] - 0.25 * d["atr"])
 
-    long_ok = ((c > d["ema200"]) & (d["ema50"] > d["ema200"]) & rising & strong
-               & touch_long & (rsi_floor < 45)
-               & (c > h.shift(1)) & (c > o) & (d["rsi"] > 50) & (d["rsi"] > d["rsi"].shift(1))
-               & ((c - d["ema20"]) < 1.0 * d["atr"]))
-    short_ok = ((c < d["ema200"]) & (d["ema50"] < d["ema200"]) & falling & strong
-                & touch_short & (rsi_ceil > 55)
-                & (c < l.shift(1)) & (c < o) & (d["rsi"] < 50) & (d["rsi"] < d["rsi"].shift(1))
-                & ((d["ema20"] - c) < 1.0 * d["atr"]))
+    up_trend = (c > d["ema200"]) & (d["ema50"] > d["ema200"])
+    dn_trend = (c < d["ema200"]) & (d["ema50"] < d["ema200"])
+    if sp.mode == "breakout":
+        hh = h.rolling(sp.breakout_n).max().shift(1)
+        ll = l.rolling(sp.breakout_n).min().shift(1)
+        long_ok = up_trend & strong & (c > hh) & (c.shift(1) <= hh.shift(1)) & ((c - d["ema20"]) < 2.0 * d["atr"])
+        short_ok = dn_trend & strong & (c < ll) & (c.shift(1) >= ll.shift(1)) & ((d["ema20"] - c) < 2.0 * d["atr"])
+    elif sp.mode == "meanrev":
+        r2 = _rsi2(c)
+        long_ok = up_trend & rising & (r2 < 10) & (c > d["ema200"] + 0.5 * d["atr"])
+        short_ok = dn_trend & falling & (r2 > 90) & (c < d["ema200"] - 0.5 * d["atr"])
+    else:
+        long_ok = (up_trend & rising & strong
+                   & touch_long & (rsi_floor < sp.rsi_pull)
+                   & (c > h.shift(1)) & (c > o) & (d["rsi"] > 50) & (d["rsi"] > d["rsi"].shift(1))
+                   & ((c - d["ema20"]) < 1.0 * d["atr"]))
+        short_ok = (dn_trend & falling & strong
+                    & touch_short & (rsi_ceil > 100 - sp.rsi_pull)
+                    & (c < l.shift(1)) & (c < o) & (d["rsi"] < 50) & (d["rsi"] < d["rsi"].shift(1))
+                    & ((d["ema20"] - c) < 1.0 * d["atr"]))
+    if sp.long_only:
+        short_ok = short_ok & False
 
     if sp.style == "scalp":
         if bias is not None:
