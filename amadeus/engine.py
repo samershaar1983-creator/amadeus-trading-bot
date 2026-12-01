@@ -27,6 +27,17 @@ def passes_gate(s: dict) -> bool:
 def full_backtest(save_trades: bool = True) -> dict:
     out = {"generated_at": datetime.now(timezone.utc).isoformat(timespec="minutes"), "setups": {}}
     for key, inst in INSTRUMENTS.items():
+        try:
+            _study_instrument(key, inst, out, save_trades)
+        except Exception:
+            log.exception("study failed for %s", key)
+    RESULTS.parent.mkdir(exist_ok=True)
+    RESULTS.write_text(json.dumps(out, indent=2, ensure_ascii=False))
+    return out
+
+
+def _study_instrument(key, inst, out, save_trades):
+    if True:
         daily = download(inst.ticker, "1d", STYLES["swing"].period)
         bias = daily_bias(daily)
         for style, sp in STYLES.items():
@@ -40,9 +51,6 @@ def full_backtest(save_trades: bool = True) -> dict:
                 if save_trades and not trades.empty:
                     (ROOT / "results").mkdir(exist_ok=True)
                     trades.to_csv(ROOT / "results" / f"trades_{key}_{style}_{fam}.csv", index=False)
-    RESULTS.parent.mkdir(exist_ok=True)
-    RESULTS.write_text(json.dumps(out, indent=2, ensure_ascii=False))
-    return out
 
 
 def params_for(key: str, style: str, results: dict, family: str = "trend"):

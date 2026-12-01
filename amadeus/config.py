@@ -24,6 +24,20 @@ INSTRUMENTS = {
                          lot_step=0.01, cost=2.0, trade_hours_utc=(13, 20), digits=1),
     "BTCUSD": Instrument("BTCUSD", "بيتكوين", "BTC-USD", contract_size=1, min_lot=0.01,
                          lot_step=0.01, cost=30.0, trade_hours_utc=(0, 24), digits=0),
+    "ETHUSD": Instrument("ETHUSD", "إيثيريوم", "ETH-USD", contract_size=1, min_lot=0.01,
+                         lot_step=0.01, cost=3.0, trade_hours_utc=(0, 24), digits=2),
+    "EURUSD": Instrument("EURUSD", "يورو/دولار", "EURUSD=X", contract_size=100000, min_lot=0.01,
+                         lot_step=0.01, cost=0.00012, trade_hours_utc=(7, 17), digits=5),
+    "GBPUSD": Instrument("GBPUSD", "باوند/دولار", "GBPUSD=X", contract_size=100000, min_lot=0.01,
+                         lot_step=0.01, cost=0.00018, trade_hours_utc=(7, 17), digits=5),
+    "USOIL": Instrument("USOIL", "النفط الأمريكي", "CL=F", contract_size=1000, min_lot=0.01,
+                        lot_step=0.01, cost=0.05, trade_hours_utc=(13, 20), digits=2),
+    "XAGUSD": Instrument("XAGUSD", "الفضة", "SI=F", contract_size=5000, min_lot=0.01,
+                         lot_step=0.01, cost=0.03, trade_hours_utc=(7, 20), digits=3),
+    "US500": Instrument("US500", "S&P 500", "^GSPC", contract_size=1, min_lot=0.01,
+                        lot_step=0.01, cost=0.8, trade_hours_utc=(13, 20), digits=1),
+    "US30": Instrument("US30", "داو جونز", "^DJI", contract_size=1, min_lot=0.01,
+                       lot_step=0.01, cost=3.0, trade_hours_utc=(13, 20), digits=0),
 }
 
 

@@ -22,7 +22,7 @@ DISCLAIMER = (
 
 HELP = (
     "🤖 *Amadeus trading bot*\n\n"
-    "يراقب: الذهب XAUUSD، ناسداك NAS100، بيتكوين BTCUSD\n"
+    "يراقب: الذهب، ناسداك، بيتكوين، إيثيريوم، يورو/دولار، باوند/دولار، النفط، الفضة، S&P500، داو جونز\n"
     "ويرسل لك فقط الصفقات اللي تحقق كل شروط الاستراتيجية (عددها قليل عن قصد).\n\n"
     "*الأوامر:*\n"
     "/capital 1000 — رأس مالك بالدولار\n"
@@ -92,7 +92,7 @@ async def lot_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
         inst = INSTRUMENTS[ctx.args[0].upper()]
         dist = float(ctx.args[1])
     except Exception:
-        return await update.message.reply_text("اكتب: /lot XAUUSD 5  (الرمز ثم مسافة وقف الخسارة بالسعر)\nالرموز: XAUUSD, NAS100, BTCUSD")
+        return await update.message.reply_text("اكتب: /lot XAUUSD 5  (الرمز ثم مسافة وقف الخسارة بالسعر)\nالرموز: " + ", ".join(INSTRUMENTS))
     u = storage.get_user(update.effective_chat.id)
     s = lot_size(u["capital"], u["risk_pct"], dist, inst)
     extra = "\n⚠️ رأس المال صغير لهذه المسافة." if s["too_small"] else ""
