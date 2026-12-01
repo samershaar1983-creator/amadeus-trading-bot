@@ -29,7 +29,13 @@ def subscribers() -> list:
     """Chats that pressed Start on the bot (so a wrong TELEGRAM_CHAT_ID can't block delivery)."""
     subs = json.loads(SUBS.read_text()) if SUBS.exists() else []
     try:
-        ups = requests.get(f"{API}/getUpdates", timeout=20).json().get("result", [])
+        js = requests.get(f"{API}/getUpdates", timeout=20).json()
+        ups = js.get("result", [])
+        print("getUpdates:", js.get("ok"), js.get("description", ""), "updates:", len(ups),
+              [((u.get("message") or {}).get("chat", {}).get("type"), ((u.get("message") or {}).get("text") or "")[:10]) for u in ups][:5])
+        if not js.get("ok") and "webhook" in js.get("description", ""):
+            requests.get(f"{API}/deleteWebhook", timeout=20)
+            ups = requests.get(f"{API}/getUpdates", timeout=20).json().get("result", [])
         for u in ups:
             m = u.get("message") or {}
             chat = m.get("chat") or {}
