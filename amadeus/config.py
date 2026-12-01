@@ -20,8 +20,8 @@ class Instrument:
 INSTRUMENTS = {
     "XAUUSD": Instrument("XAUUSD", "الذهب", "GC=F", contract_size=100, min_lot=0.01,
                          lot_step=0.01, cost=0.40, trade_hours_utc=(7, 20), digits=2),
-    "NAS100": Instrument("NAS100", "ناسداك 100", "^NDX", contract_size=1, min_lot=0.1,
-                         lot_step=0.1, cost=2.0, trade_hours_utc=(13, 20), digits=1),
+    "NAS100": Instrument("NAS100", "ناسداك 100", "^NDX", contract_size=1, min_lot=0.01,
+                         lot_step=0.01, cost=2.0, trade_hours_utc=(13, 20), digits=1),
     "BTCUSD": Instrument("BTCUSD", "بيتكوين", "BTC-USD", contract_size=1, min_lot=0.01,
                          lot_step=0.01, cost=30.0, trade_hours_utc=(0, 24), digits=0),
 }
