@@ -1,0 +1,6 @@
+python-telegram-bot[job-queue]==21.6
+yfinance>=0.2.54
+pandas>=2.1
+numpy>=1.26
+requests>=2.31
+python-dotenv>=1.0

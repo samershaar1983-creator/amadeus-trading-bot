@@ -1,0 +1,38 @@
+name: Signal scanner (free hosting option)
+# Sends new signals + news alerts to TELEGRAM_CHAT_ID every hour.
+# Needs repository secrets TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID.
+# Optional repository variables DEFAULT_CAPITAL and DEFAULT_RISK_PCT.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "4 * * * *"
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      DEFAULT_CAPITAL: ${{ vars.DEFAULT_CAPITAL || '1000' }}
+      DEFAULT_RISK_PCT: ${{ vars.DEFAULT_RISK_PCT || '1' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Skip when Telegram secrets are missing
+        id: check
+        run: if [ -z "$TELEGRAM_BOT_TOKEN" ] || [ -z "$TELEGRAM_CHAT_ID" ]; then echo "skip=1" >> $GITHUB_OUTPUT; fi
+      - uses: actions/setup-python@v5
+        if: steps.check.outputs.skip != '1'
+        with:
+          python-version: "3.12"
+      - uses: actions/cache/restore@v4
+        if: steps.check.outputs.skip != '1'
+        with:
+          path: state
+          key: sent-${{ github.run_id }}
+          restore-keys: sent-
+      - if: steps.check.outputs.skip != '1'
+        run: pip install -r requirements.txt && python scan_once.py
+      - uses: actions/cache/save@v4
+        if: steps.check.outputs.skip != '1'
+        with:
+          path: state
+          key: sent-${{ github.run_id }}

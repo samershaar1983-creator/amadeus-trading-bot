@@ -1,0 +1,24 @@
+name: Backtest (5-year study)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 3 * * 6"   # every Saturday 03:00 UTC
+permissions:
+  contents: write
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python run_backtest.py | tee results/report.txt
+      - name: Commit results
+        run: |
+          git config user.name "amadeus-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add results/
+          git diff --cached --quiet || git commit -m "Update backtest results"
+          git push
