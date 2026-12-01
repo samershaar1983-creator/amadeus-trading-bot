@@ -39,7 +39,7 @@ def subscribers() -> list:
         for u in ups:
             m = u.get("message") or {}
             chat = m.get("chat") or {}
-            if chat.get("type") == "private" and (m.get("text") or "").startswith("/start"):
+            if chat.get("type") == "private":  # any private message subscribes
                 if chat["id"] not in subs:
                     subs.append(chat["id"])
                     NEW.append(chat["id"])
