@@ -1,21 +1,21 @@
 {
-  "generated_at": "2026-12-01T21:34+00:00",
+  "generated_at": "2026-12-05T03:50+00:00",
   "setups": {
     "XAUUSD:swing:trend": {
       "trades": 16,
-      "years": 15.1,
+      "years": 15.11,
       "trades_per_month": 0.09,
       "win_rate": 81.2,
       "tp1_rate": 75.0,
       "tp2_rate": 37.5,
       "tp3_rate": 0.0,
-      "expectancy_r": 0.34,
-      "t_stat": 1.82,
-      "total_r": 5.44,
-      "profit_factor": 2.8,
+      "expectancy_r": 0.326,
+      "t_stat": 1.77,
+      "total_r": 5.21,
+      "profit_factor": 2.72,
       "max_dd_r": -1.01,
       "max_dd_pct": -1.01,
-      "return_pct": 5.54,
+      "return_pct": 5.3,
       "max_losing_streak": 1,
       "per_year": {
         "2011": {
@@ -60,7 +60,7 @@
         },
         "2026": {
           "trades": 2,
-          "R": 1.35
+          "R": 1.11
         }
       },
       "approved": false,
@@ -82,19 +82,19 @@
         "confl": "none",
         "vol_filter": false
       },
-      "split_date": "2019-05-08",
+      "split_date": "2019-05-13",
       "out_of_sample": {
         "trades": 9,
         "win_rate": 55.6,
-        "profit_factor": 1.33,
-        "expectancy_r": 0.146,
-        "total_r": 1.31,
-        "t_stat": 0.37
+        "profit_factor": 1.27,
+        "expectancy_r": 0.12,
+        "total_r": 1.08,
+        "t_stat": 0.31
       },
       "variants_tested": 102,
       "family": "trend",
       "data_from": "2011-10-26",
-      "data_to": "2026-12-01"
+      "data_to": "2026-12-04"
     },
     "XAUUSD:swing:smc": {
       "trades": 16,
@@ -169,7 +169,7 @@
         "confl": "discount",
         "vol_filter": false
       },
-      "split_date": "2019-05-08",
+      "split_date": "2019-05-13",
       "out_of_sample": {
         "trades": 5,
         "win_rate": 40.0,
@@ -181,23 +181,23 @@
       "variants_tested": 324,
       "family": "smc",
       "data_from": "2011-11-10",
-      "data_to": "2026-12-01"
+      "data_to": "2026-12-04"
     },
     "XAUUSD:scalp:trend": {
-      "trades": 91,
+      "trades": 90,
       "years": 2.29,
-      "trades_per_month": 3.31,
-      "win_rate": 51.6,
-      "tp1_rate": 42.9,
-      "tp2_rate": 16.5,
-      "tp3_rate": 7.7,
-      "expectancy_r": 0.035,
-      "t_stat": 0.32,
-      "total_r": 3.15,
-      "profit_factor": 1.08,
-      "max_dd_r": -6.76,
-      "max_dd_pct": -6.57,
-      "return_pct": 2.69,
+      "trades_per_month": 3.27,
+      "win_rate": 52.2,
+      "tp1_rate": 43.3,
+      "tp2_rate": 16.7,
+      "tp3_rate": 7.8,
+      "expectancy_r": 0.046,
+      "t_stat": 0.42,
+      "total_r": 4.15,
+      "profit_factor": 1.11,
+      "max_dd_r": -6.62,
+      "max_dd_pct": -6.45,
+      "return_pct": 3.73,
       "max_losing_streak": 6,
       "per_year": {
         "2024": {
@@ -209,8 +209,8 @@
           "R": 6.79
         },
         "2026": {
-          "trades": 27,
-          "R": -4.13
+          "trades": 26,
+          "R": -3.13
         }
       },
       "approved": false,
@@ -232,36 +232,36 @@
         "confl": "none",
         "vol_filter": false
       },
-      "split_date": "2025-09-23",
+      "split_date": "2025-09-29",
       "out_of_sample": {
-        "trades": 78,
-        "win_rate": 42.3,
-        "profit_factor": 0.79,
-        "expectancy_r": -0.116,
-        "total_r": -9.05,
-        "t_stat": -0.95
+        "trades": 70,
+        "win_rate": 41.4,
+        "profit_factor": 0.8,
+        "expectancy_r": -0.112,
+        "total_r": -7.82,
+        "t_stat": -0.86
       },
       "variants_tested": 102,
       "family": "trend",
       "data_from": "2024-08-15",
-      "data_to": "2026-12-01"
+      "data_to": "2026-12-04"
     },
     "XAUUSD:scalp:smc": {
-      "trades": 32,
+      "trades": 34,
       "years": 2.2,
-      "trades_per_month": 1.21,
-      "win_rate": 68.8,
-      "tp1_rate": 65.6,
-      "tp2_rate": 37.5,
-      "tp3_rate": 21.9,
-      "expectancy_r": 0.204,
-      "t_stat": 1.21,
-      "total_r": 6.52,
-      "profit_factor": 1.64,
-      "max_dd_r": -5.66,
-      "max_dd_pct": -5.54,
-      "return_pct": 6.58,
-      "max_losing_streak": 4,
+      "trades_per_month": 1.29,
+      "win_rate": 70.6,
+      "tp1_rate": 67.6,
+      "tp2_rate": 38.2,
+      "tp3_rate": 23.5,
+      "expectancy_r": 0.243,
+      "t_stat": 1.49,
+      "total_r": 8.26,
+      "profit_factor": 1.81,
+      "max_dd_r": -3.92,
+      "max_dd_pct": -3.89,
+      "return_pct": 8.44,
+      "max_losing_streak": 3,
       "per_year": {
         "2024": {
           "trades": 6,
@@ -272,8 +272,8 @@
           "R": 7.45
         },
         "2026": {
-          "trades": 6,
-          "R": -4.65
+          "trades": 8,
+          "R": -2.91
         }
       },
       "approved": false,
@@ -295,19 +295,19 @@
         "confl": "discount",
         "vol_filter": true
       },
-      "split_date": "2025-09-23",
+      "split_date": "2025-09-29",
       "out_of_sample": {
-        "trades": 36,
-        "win_rate": 47.2,
-        "profit_factor": 0.4,
-        "expectancy_r": -0.32,
-        "total_r": -11.53,
-        "t_stat": -2.46
+        "trades": 38,
+        "win_rate": 50.0,
+        "profit_factor": 0.49,
+        "expectancy_r": -0.258,
+        "total_r": -9.79,
+        "t_stat": -1.94
       },
       "variants_tested": 384,
       "family": "smc",
       "data_from": "2024-08-15",
-      "data_to": "2026-12-01"
+      "data_to": "2026-12-04"
     },
     "NAS100:swing:trend": {
       "trades": 118,
@@ -406,19 +406,19 @@
         "confl": "none",
         "vol_filter": false
       },
-      "split_date": "2019-05-03",
+      "split_date": "2019-05-08",
       "out_of_sample": {
-        "trades": 56,
-        "win_rate": 48.2,
-        "profit_factor": 1.8,
-        "expectancy_r": 0.407,
-        "total_r": 22.78,
-        "t_stat": 1.9
+        "trades": 55,
+        "win_rate": 49.1,
+        "profit_factor": 1.86,
+        "expectancy_r": 0.433,
+        "total_r": 23.8,
+        "t_stat": 1.99
       },
       "variants_tested": 102,
       "family": "trend",
       "data_from": "2012-03-07",
-      "data_to": "2026-12-01"
+      "data_to": "2026-12-04"
     },
     "NAS100:swing:smc": {
       "trades": 37,
@@ -513,7 +513,7 @@
         "confl": "discount",
         "vol_filter": false
       },
-      "split_date": "2019-05-03",
+      "split_date": "2019-05-08",
       "out_of_sample": {
         "trades": 25,
         "win_rate": 40.0,
@@ -525,7 +525,7 @@
       "variants_tested": 294,
       "family": "smc",
       "data_from": "2012-06-19",
-      "data_to": "2026-12-01"
+      "data_to": "2026-12-04"
     },
     "NAS100:scalp:trend": {
       "trades": 17,
@@ -576,7 +576,7 @@
         "confl": "none",
         "vol_filter": false
       },
-      "split_date": "2025-07-11",
+      "split_date": "2025-07-17",
       "out_of_sample": {
         "trades": 9,
         "win_rate": 44.4,
@@ -588,7 +588,7 @@
       "variants_tested": 102,
       "family": "trend",
       "data_from": "2024-05-14",
-      "data_to": "2026-12-01"
+      "data_to": "2026-12-04"
     },
     "NAS100:scalp:smc": {
       "trades": 13,
@@ -598,13 +598,13 @@
       "tp1_rate": 69.2,
       "tp2_rate": 53.8,
       "tp3_rate": 38.5,
-      "expectancy_r": 0.671,
-      "t_stat": 1.85,
-      "total_r": 8.72,
-      "profit_factor": 3.16,
+      "expectancy_r": 0.718,
+      "t_stat": 1.93,
+      "total_r": 9.33,
+      "profit_factor": 3.31,
       "max_dd_r": -2.02,
       "max_dd_pct": -2.01,
-      "return_pct": 8.97,
+      "return_pct": 9.63,
       "max_losing_streak": 2,
       "per_year": {
         "2024": {
@@ -617,11 +617,11 @@
         },
         "2026": {
           "trades": 6,
-          "R": 1.14
+          "R": 1.75
         }
       },
       "approved": false,
-      "tier_b": false,
+      "tier_b": true,
       "params": {
         "tp_r": [
           1.0,
@@ -639,19 +639,19 @@
         "confl": "sr",
         "vol_filter": false
       },
-      "split_date": "2025-07-11",
+      "split_date": "2025-07-17",
       "out_of_sample": {
-        "trades": 15,
-        "win_rate": 46.7,
-        "profit_factor": 0.69,
-        "expectancy_r": -0.165,
-        "total_r": -2.48,
-        "t_stat": -0.64
+        "trades": 13,
+        "win_rate": 53.8,
+        "profit_factor": 1.55,
+        "expectancy_r": 0.255,
+        "total_r": 3.32,
+        "t_stat": 0.69
       },
       "variants_tested": 348,
       "family": "smc",
       "data_from": "2024-07-30",
-      "data_to": "2026-12-01"
+      "data_to": "2026-12-04"
     },
     "BTCUSD:swing:trend": {
       "trades": 34,
@@ -738,7 +738,7 @@
         "confl": "none",
         "vol_filter": false
       },
-      "split_date": "2021-02-11",
+      "split_date": "2021-02-13",
       "out_of_sample": {
         "trades": 20,
         "win_rate": 35.0,
@@ -750,23 +750,23 @@
       "variants_tested": 102,
       "family": "trend",
       "data_from": "2015-08-17",
-      "data_to": "2026-12-01"
+      "data_to": "2026-12-05"
     },
     "BTCUSD:swing:smc": {
       "trades": 25,
-      "years": 11.05,
+      "years": 11.06,
       "trades_per_month": 0.19,
       "win_rate": 44.0,
       "tp1_rate": 44.0,
       "tp2_rate": 28.0,
-      "tp3_rate": 20.0,
-      "expectancy_r": 0.304,
-      "t_stat": 0.87,
-      "total_r": 7.61,
-      "profit_factor": 1.49,
+      "tp3_rate": 24.0,
+      "expectancy_r": 0.331,
+      "t_stat": 0.93,
+      "total_r": 8.27,
+      "profit_factor": 1.54,
       "max_dd_r": -5.85,
       "max_dd_pct": -5.73,
-      "return_pct": 7.51,
+      "return_pct": 8.2,
       "max_losing_streak": 4,
       "per_year": {
         "2015": {
@@ -815,7 +815,7 @@
         },
         "2026": {
           "trades": 3,
-          "R": 0.93
+          "R": 1.6
         }
       },
       "approved": false,
@@ -837,35 +837,35 @@
         "confl": "sr",
         "vol_filter": false
       },
-      "split_date": "2021-02-11",
+      "split_date": "2021-02-13",
       "out_of_sample": {
         "trades": 10,
         "win_rate": 40.0,
-        "profit_factor": 1.27,
-        "expectancy_r": 0.147,
-        "total_r": 1.47,
-        "t_stat": 0.31
+        "profit_factor": 1.39,
+        "expectancy_r": 0.214,
+        "total_r": 2.14,
+        "t_stat": 0.41
       },
       "variants_tested": 330,
       "family": "smc",
       "data_from": "2015-11-13",
-      "data_to": "2026-12-01"
+      "data_to": "2026-12-05"
     },
     "BTCUSD:scalp:trend": {
-      "trades": 13,
-      "years": 1.87,
-      "trades_per_month": 0.58,
-      "win_rate": 61.5,
-      "tp1_rate": 61.5,
-      "tp2_rate": 46.2,
-      "tp3_rate": 30.8,
-      "expectancy_r": 0.348,
-      "t_stat": 1.18,
-      "total_r": 4.53,
-      "profit_factor": 2.09,
+      "trades": 14,
+      "years": 1.88,
+      "trades_per_month": 0.62,
+      "win_rate": 64.3,
+      "tp1_rate": 64.3,
+      "tp2_rate": 50.0,
+      "tp3_rate": 35.7,
+      "expectancy_r": 0.43,
+      "t_stat": 1.51,
+      "total_r": 6.02,
+      "profit_factor": 2.45,
       "max_dd_r": -1.26,
       "max_dd_pct": -1.27,
-      "return_pct": 4.55,
+      "return_pct": 6.11,
       "max_losing_streak": 2,
       "per_year": {
         "2025": {
@@ -873,8 +873,8 @@
           "R": 2.87
         },
         "2026": {
-          "trades": 6,
-          "R": 1.66
+          "trades": 7,
+          "R": 3.15
         }
       },
       "approved": false,
@@ -896,19 +896,19 @@
         "confl": "none",
         "vol_filter": false
       },
-      "split_date": "2025-12-07",
+      "split_date": "2025-12-10",
       "out_of_sample": {
-        "trades": 22,
-        "win_rate": 45.5,
-        "profit_factor": 0.9,
-        "expectancy_r": -0.043,
-        "total_r": -0.96,
-        "t_stat": -0.2
+        "trades": 32,
+        "win_rate": 46.9,
+        "profit_factor": 0.94,
+        "expectancy_r": -0.027,
+        "total_r": -0.85,
+        "t_stat": -0.15
       },
       "variants_tested": 102,
       "family": "trend",
       "data_from": "2025-01-15",
-      "data_to": "2026-12-01"
+      "data_to": "2026-12-05"
     },
     "BTCUSD:scalp:smc": {
       "trades": 12,
@@ -959,7 +959,7 @@
         "confl": "sr",
         "vol_filter": true
       },
-      "split_date": "2025-12-07",
+      "split_date": "2025-12-10",
       "out_of_sample": {
         "trades": 4,
         "win_rate": 75.0,
@@ -971,2259 +971,7 @@
       "variants_tested": 384,
       "family": "smc",
       "data_from": "2024-12-18",
-      "data_to": "2026-12-01"
-    },
-    "ETHUSD:swing:trend": {
-      "trades": 9,
-      "years": 5.46,
-      "trades_per_month": 0.14,
-      "win_rate": 100.0,
-      "tp1_rate": 100.0,
-      "tp2_rate": 55.6,
-      "tp3_rate": 44.4,
-      "expectancy_r": 0.904,
-      "t_stat": 4.08,
-      "total_r": 8.14,
-      "profit_factor": 99.0,
-      "max_dd_r": 0.0,
-      "max_dd_pct": 0.0,
-      "return_pct": 8.42,
-      "max_losing_streak": 0,
-      "per_year": {
-        "2020": {
-          "trades": 1,
-          "R": 1.57
-        },
-        "2021": {
-          "trades": 4,
-          "R": 2.37
-        },
-        "2022": {
-          "trades": 1,
-          "R": 1.59
-        },
-        "2023": {
-          "trades": 2,
-          "R": 1.03
-        },
-        "2026": {
-          "trades": 1,
-          "R": 1.58
-        }
-      },
-      "approved": false,
-      "tier_b": false,
-      "params": {
-        "tp_r": [
-          0.8,
-          1.6,
-          2.4
-        ],
-        "min_sl_atr": 1.0,
-        "adx_min": 15,
-        "mode": "breakout",
-        "rsi_pull": 45.0,
-        "breakout_n": 55,
-        "long_only": false,
-        "trend": "with",
-        "osob": 0.0,
-        "confl": "none",
-        "vol_filter": false
-      },
-      "split_date": "2022-09-09",
-      "out_of_sample": {
-        "trades": 15,
-        "win_rate": 40.0,
-        "profit_factor": 0.7,
-        "expectancy_r": -0.183,
-        "total_r": -2.75,
-        "t_stat": -0.62
-      },
-      "variants_tested": 102,
-      "family": "trend",
-      "data_from": "2020-12-17",
-      "data_to": "2026-12-01"
-    },
-    "ETHUSD:swing:smc": {
-      "trades": 32,
-      "years": 7.58,
-      "trades_per_month": 0.35,
-      "win_rate": 46.9,
-      "tp1_rate": 40.6,
-      "tp2_rate": 25.0,
-      "tp3_rate": 21.9,
-      "expectancy_r": 0.295,
-      "t_stat": 1.01,
-      "total_r": 9.45,
-      "profit_factor": 1.53,
-      "max_dd_r": -4.09,
-      "max_dd_pct": -4.03,
-      "return_pct": 9.43,
-      "max_losing_streak": 3,
-      "per_year": {
-        "2019": {
-          "trades": 6,
-          "R": -1.53
-        },
-        "2020": {
-          "trades": 6,
-          "R": 3.23
-        },
-        "2021": {
-          "trades": 3,
-          "R": 0.97
-        },
-        "2022": {
-          "trades": 3,
-          "R": 4.91
-        },
-        "2023": {
-          "trades": 5,
-          "R": -0.17
-        },
-        "2024": {
-          "trades": 4,
-          "R": 3.93
-        },
-        "2025": {
-          "trades": 3,
-          "R": -1.03
-        },
-        "2026": {
-          "trades": 2,
-          "R": -0.87
-        }
-      },
-      "approved": false,
-      "tier_b": true,
-      "params": {
-        "tp_r": [
-          1.5,
-          3.0,
-          4.5
-        ],
-        "min_sl_atr": 1.0,
-        "adx_min": 20.0,
-        "mode": "ob",
-        "rsi_pull": 45.0,
-        "breakout_n": 20,
-        "long_only": false,
-        "trend": "any",
-        "osob": 0.0,
-        "confl": "sr",
-        "vol_filter": false
-      },
-      "split_date": "2022-09-09",
-      "out_of_sample": {
-        "trades": 10,
-        "win_rate": 50.0,
-        "profit_factor": 1.1,
-        "expectancy_r": 0.052,
-        "total_r": 0.52,
-        "t_stat": 0.12
-      },
-      "variants_tested": 342,
-      "family": "smc",
-      "data_from": "2019-05-05",
-      "data_to": "2026-12-01"
-    },
-    "ETHUSD:scalp:trend": {
-      "trades": 28,
-      "years": 1.87,
-      "trades_per_month": 1.25,
-      "win_rate": 64.3,
-      "tp1_rate": 67.9,
-      "tp2_rate": 25.0,
-      "tp3_rate": 10.7,
-      "expectancy_r": 0.144,
-      "t_stat": 0.89,
-      "total_r": 4.04,
-      "profit_factor": 1.48,
-      "max_dd_r": -3.64,
-      "max_dd_pct": -3.6,
-      "return_pct": 4.02,
-      "max_losing_streak": 2,
-      "per_year": {
-        "2025": {
-          "trades": 14,
-          "R": 2.17
-        },
-        "2026": {
-          "trades": 14,
-          "R": 1.87
-        }
-      },
-      "approved": false,
-      "tier_b": true,
-      "params": {
-        "tp_r": [
-          0.8,
-          1.5,
-          2.2
-        ],
-        "min_sl_atr": 1.0,
-        "adx_min": 20,
-        "mode": "pullback",
-        "rsi_pull": 40,
-        "breakout_n": 20,
-        "long_only": false,
-        "trend": "with",
-        "osob": 0.0,
-        "confl": "none",
-        "vol_filter": false
-      },
-      "split_date": "2025-12-07",
-      "out_of_sample": {
-        "trades": 14,
-        "win_rate": 64.3,
-        "profit_factor": 1.58,
-        "expectancy_r": 0.134,
-        "total_r": 1.87,
-        "t_stat": 0.67
-      },
-      "variants_tested": 102,
-      "family": "trend",
-      "data_from": "2025-01-16",
-      "data_to": "2026-12-01"
-    },
-    "ETHUSD:scalp:smc": {
-      "trades": 16,
-      "years": 1.28,
-      "trades_per_month": 1.05,
-      "win_rate": 56.2,
-      "tp1_rate": 56.2,
-      "tp2_rate": 43.8,
-      "tp3_rate": 37.5,
-      "expectancy_r": 0.429,
-      "t_stat": 1.18,
-      "total_r": 6.86,
-      "profit_factor": 1.89,
-      "max_dd_r": -4.49,
-      "max_dd_pct": -4.42,
-      "return_pct": 6.92,
-      "max_losing_streak": 4,
-      "per_year": {
-        "2025": {
-          "trades": 8,
-          "R": 8.72
-        },
-        "2026": {
-          "trades": 8,
-          "R": -1.86
-        }
-      },
-      "approved": false,
-      "tier_b": false,
-      "params": {
-        "tp_r": [
-          1.0,
-          2.0,
-          3.0
-        ],
-        "min_sl_atr": 1.5,
-        "adx_min": 22.0,
-        "mode": "ob",
-        "rsi_pull": 45.0,
-        "breakout_n": 20,
-        "long_only": false,
-        "trend": "any",
-        "osob": 35.0,
-        "confl": "none",
-        "vol_filter": false
-      },
-      "split_date": "2025-12-07",
-      "out_of_sample": {
-        "trades": 17,
-        "win_rate": 58.8,
-        "profit_factor": 0.99,
-        "expectancy_r": -0.003,
-        "total_r": -0.04,
-        "t_stat": -0.01
-      },
-      "variants_tested": 384,
-      "family": "smc",
-      "data_from": "2025-01-18",
-      "data_to": "2026-12-01"
-    },
-    "EURUSD:swing:trend": {
-      "trades": 23,
-      "years": 14.29,
-      "trades_per_month": 0.13,
-      "win_rate": 56.5,
-      "tp1_rate": 47.8,
-      "tp2_rate": 17.4,
-      "tp3_rate": 13.0,
-      "expectancy_r": 0.556,
-      "t_stat": 1.76,
-      "total_r": 12.8,
-      "profit_factor": 2.34,
-      "max_dd_r": -3.02,
-      "max_dd_pct": -2.99,
-      "return_pct": 13.33,
-      "max_losing_streak": 3,
-      "per_year": {
-        "2011": {
-          "trades": 1,
-          "R": 1.06
-        },
-        "2012": {
-          "trades": 2,
-          "R": 2.51
-        },
-        "2013": {
-          "trades": 3,
-          "R": 5.66
-        },
-        "2014": {
-          "trades": 2,
-          "R": 0.45
-        },
-        "2015": {
-          "trades": 2,
-          "R": -0.42
-        },
-        "2016": {
-          "trades": 2,
-          "R": 0.68
-        },
-        "2017": {
-          "trades": 4,
-          "R": -0.03
-        },
-        "2018": {
-          "trades": 2,
-          "R": -0.52
-        },
-        "2021": {
-          "trades": 2,
-          "R": 1.98
-        },
-        "2022": {
-          "trades": 2,
-          "R": 2.43
-        },
-        "2026": {
-          "trades": 1,
-          "R": -1.01
-        }
-      },
-      "approved": false,
-      "tier_b": false,
-      "params": {
-        "tp_r": [
-          1.5,
-          3.0,
-          4.5
-        ],
-        "min_sl_atr": 1.5,
-        "adx_min": 15,
-        "mode": "pullback",
-        "rsi_pull": 50,
-        "breakout_n": 20,
-        "long_only": false,
-        "trend": "with",
-        "osob": 0.0,
-        "confl": "none",
-        "vol_filter": false
-      },
-      "split_date": "2019-04-26",
-      "out_of_sample": {
-        "trades": 5,
-        "win_rate": 60.0,
-        "profit_factor": 1.04,
-        "expectancy_r": 0.015,
-        "total_r": 0.08,
-        "t_stat": 0.03
-      },
-      "variants_tested": 102,
-      "family": "trend",
-      "data_from": "2011-11-17",
-      "data_to": "2026-12-01"
-    },
-    "EURUSD:swing:smc": {
-      "trades": 109,
-      "years": 15.14,
-      "trades_per_month": 0.6,
-      "win_rate": 41.3,
-      "tp1_rate": 38.5,
-      "tp2_rate": 21.1,
-      "tp3_rate": 9.2,
-      "expectancy_r": 0.084,
-      "t_stat": 0.6,
-      "total_r": 9.17,
-      "profit_factor": 1.14,
-      "max_dd_r": -16.23,
-      "max_dd_pct": -15.17,
-      "return_pct": 8.35,
-      "max_losing_streak": 7,
-      "per_year": {
-        "2011": {
-          "trades": 1,
-          "R": -1.0
-        },
-        "2012": {
-          "trades": 6,
-          "R": -0.99
-        },
-        "2013": {
-          "trades": 6,
-          "R": 1.17
-        },
-        "2014": {
-          "trades": 7,
-          "R": 4.14
-        },
-        "2015": {
-          "trades": 7,
-          "R": -0.12
-        },
-        "2016": {
-          "trades": 7,
-          "R": 0.89
-        },
-        "2017": {
-          "trades": 7,
-          "R": 5.63
-        },
-        "2018": {
-          "trades": 9,
-          "R": 1.24
-        },
-        "2019": {
-          "trades": 6,
-          "R": 0.94
-        },
-        "2020": {
-          "trades": 6,
-          "R": 0.93
-        },
-        "2021": {
-          "trades": 8,
-          "R": -1.61
-        },
-        "2022": {
-          "trades": 8,
-          "R": 9.18
-        },
-        "2023": {
-          "trades": 8,
-          "R": -3.94
-        },
-        "2024": {
-          "trades": 6,
-          "R": -1.05
-        },
-        "2025": {
-          "trades": 9,
-          "R": -6.11
-        },
-        "2026": {
-          "trades": 8,
-          "R": -0.12
-        }
-      },
-      "approved": false,
-      "tier_b": false,
-      "params": {
-        "tp_r": [
-          1.5,
-          3.0,
-          4.5
-        ],
-        "min_sl_atr": 1.0,
-        "adx_min": 20.0,
-        "mode": "sweep",
-        "rsi_pull": 45.0,
-        "breakout_n": 20,
-        "long_only": false,
-        "trend": "with",
-        "osob": 0.0,
-        "confl": "none",
-        "vol_filter": false
-      },
-      "split_date": "2019-04-26",
-      "out_of_sample": {
-        "trades": 40,
-        "win_rate": 32.5,
-        "profit_factor": 0.62,
-        "expectancy_r": -0.257,
-        "total_r": -10.28,
-        "t_stat": -1.31
-      },
-      "variants_tested": 240,
-      "family": "smc",
-      "data_from": "2011-10-11",
-      "data_to": "2026-12-01"
-    },
-    "EURUSD:scalp:trend": {
-      "trades": 20,
-      "years": 2.71,
-      "trades_per_month": 0.61,
-      "win_rate": 60.0,
-      "tp1_rate": 60.0,
-      "tp2_rate": 30.0,
-      "tp3_rate": 15.0,
-      "expectancy_r": 0.049,
-      "t_stat": 0.22,
-      "total_r": 0.99,
-      "profit_factor": 1.12,
-      "max_dd_r": -3.18,
-      "max_dd_pct": -3.18,
-      "return_pct": 0.9,
-      "max_losing_streak": 2,
-      "per_year": {
-        "2024": {
-          "trades": 7,
-          "R": 0.94
-        },
-        "2025": {
-          "trades": 7,
-          "R": 1.32
-        },
-        "2026": {
-          "trades": 6,
-          "R": -1.27
-        }
-      },
-      "approved": false,
-      "tier_b": false,
-      "params": {
-        "tp_r": [
-          0.8,
-          1.5,
-          2.2
-        ],
-        "min_sl_atr": 1.0,
-        "adx_min": 15,
-        "mode": "breakout",
-        "rsi_pull": 45.0,
-        "breakout_n": 24,
-        "long_only": false,
-        "trend": "with",
-        "osob": 0.0,
-        "confl": "none",
-        "vol_filter": false
-      },
-      "split_date": "2025-07-11",
-      "out_of_sample": {
-        "trades": 13,
-        "win_rate": 30.8,
-        "profit_factor": 0.39,
-        "expectancy_r": -0.395,
-        "total_r": -5.13,
-        "t_stat": -1.49
-      },
-      "variants_tested": 102,
-      "family": "trend",
-      "data_from": "2024-03-13",
-      "data_to": "2026-12-01"
-    },
-    "EURUSD:scalp:smc": {
-      "trades": 17,
-      "years": 2.64,
-      "trades_per_month": 0.54,
-      "win_rate": 47.1,
-      "tp1_rate": 47.1,
-      "tp2_rate": 29.4,
-      "tp3_rate": 17.6,
-      "expectancy_r": -0.035,
-      "t_stat": -0.12,
-      "total_r": -0.59,
-      "profit_factor": 0.94,
-      "max_dd_r": -3.94,
-      "max_dd_pct": -3.88,
-      "return_pct": -0.71,
-      "max_losing_streak": 4,
-      "per_year": {
-        "2024": {
-          "trades": 3,
-          "R": -3.34
-        },
-        "2025": {
-          "trades": 7,
-          "R": 2.67
-        },
-        "2026": {
-          "trades": 7,
-          "R": 0.07
-        }
-      },
-      "approved": false,
-      "tier_b": false,
-      "params": {
-        "tp_r": [
-          1.0,
-          2.0,
-          3.0
-        ],
-        "min_sl_atr": 1.0,
-        "adx_min": 22.0,
-        "mode": "sweep",
-        "rsi_pull": 45.0,
-        "breakout_n": 20,
-        "long_only": false,
-        "trend": "any",
-        "osob": 35.0,
-        "confl": "sr",
-        "vol_filter": false
-      },
-      "split_date": "2025-07-11",
-      "out_of_sample": {
-        "trades": 12,
-        "win_rate": 8.3,
-        "profit_factor": 0.08,
-        "expectancy_r": -0.872,
-        "total_r": -10.47,
-        "t_stat": -5.26
-      },
-      "variants_tested": 348,
-      "family": "smc",
-      "data_from": "2024-04-11",
-      "data_to": "2026-12-01"
-    },
-    "GBPUSD:swing:trend": {
-      "trades": 16,
-      "years": 13.19,
-      "trades_per_month": 0.1,
-      "win_rate": 43.8,
-      "tp1_rate": 37.5,
-      "tp2_rate": 12.5,
-      "tp3_rate": 6.2,
-      "expectancy_r": 0.1,
-      "t_stat": 0.28,
-      "total_r": 1.59,
-      "profit_factor": 1.18,
-      "max_dd_r": -3.03,
-      "max_dd_pct": -3.0,
-      "return_pct": 1.45,
-      "max_losing_streak": 3,
-      "per_year": {
-        "2012": {
-          "trades": 1,
-          "R": -1.01
-        },
-        "2013": {
-          "trades": 1,
-          "R": 1.01
-        },
-        "2014": {
-          "trades": 1,
-          "R": 1.15
-        },
-        "2015": {
-          "trades": 2,
-          "R": 1.65
-        },
-        "2016": {
-          "trades": 1,
-          "R": -1.0
-        },
-        "2018": {
-          "trades": 2,
-          "R": -2.01
-        },
-        "2019": {
-          "trades": 1,
-          "R": 1.45
-        },
-        "2020": {
-          "trades": 1,
-          "R": -1.01
-        },
-        "2022": {
-          "trades": 2,
-          "R": 4.05
-        },
-        "2023": {
-          "trades": 1,
-          "R": -1.01
-        },
-        "2024": {
-          "trades": 1,
-          "R": -1.01
-        },
-        "2025": {
-          "trades": 2,
-          "R": -0.66
-        }
-      },
-      "approved": false,
-      "tier_b": false,
-      "params": {
-        "tp_r": [
-          1.5,
-          3.0,
-          4.5
-        ],
-        "min_sl_atr": 1.0,
-        "adx_min": 20,
-        "mode": "breakout",
-        "rsi_pull": 45.0,
-        "breakout_n": 55,
-        "long_only": false,
-        "trend": "with",
-        "osob": 0.0,
-        "confl": "none",
-        "vol_filter": false
-      },
-      "split_date": "2019-04-26",
-      "out_of_sample": {
-        "trades": 4,
-        "win_rate": 25.0,
-        "profit_factor": 0.12,
-        "expectancy_r": -0.669,
-        "total_r": -2.68,
-        "t_stat": -1.96
-      },
-      "variants_tested": 102,
-      "family": "trend",
-      "data_from": "2012-04-27",
-      "data_to": "2026-12-01"
-    },
-    "GBPUSD:swing:smc": {
-      "trades": 111,
-      "years": 15.06,
-      "trades_per_month": 0.61,
-      "win_rate": 49.5,
-      "tp1_rate": 45.0,
-      "tp2_rate": 22.5,
-      "tp3_rate": 9.0,
-      "expectancy_r": 0.237,
-      "t_stat": 1.7,
-      "total_r": 26.26,
-      "profit_factor": 1.47,
-      "max_dd_r": -8.96,
-      "max_dd_pct": -8.81,
-      "return_pct": 28.48,
-      "max_losing_streak": 6,
-      "per_year": {
-        "2011": {
-          "trades": 2,
-          "R": -0.52
-        },
-        "2012": {
-          "trades": 11,
-          "R": 3.71
-        },
-        "2013": {
-          "trades": 8,
-          "R": 4.8
-        },
-        "2014": {
-          "trades": 7,
-          "R": 1.98
-        },
-        "2015": {
-          "trades": 8,
-          "R": 1.56
-        },
-        "2016": {
-          "trades": 10,
-          "R": 2.61
-        },
-        "2017": {
-          "trades": 6,
-          "R": 3.74
-        },
-        "2018": {
-          "trades": 6,
-          "R": 4.78
-        },
-        "2019": {
-          "trades": 7,
-          "R": 1.05
-        },
-        "2020": {
-          "trades": 9,
-          "R": 1.17
-        },
-        "2021": {
-          "trades": 5,
-          "R": 4.98
-        },
-        "2022": {
-          "trades": 5,
-          "R": 2.34
-        },
-        "2023": {
-          "trades": 8,
-          "R": -2.62
-        },
-        "2024": {
-          "trades": 8,
-          "R": -0.45
-        },
-        "2025": {
-          "trades": 5,
-          "R": -0.76
-        },
-        "2026": {
-          "trades": 6,
-          "R": -2.11
-        }
-      },
-      "approved": false,
-      "tier_b": true,
-      "params": {
-        "tp_r": [
-          1.5,
-          3.0,
-          4.5
-        ],
-        "min_sl_atr": 1.0,
-        "adx_min": 20.0,
-        "mode": "sweep",
-        "rsi_pull": 45.0,
-        "breakout_n": 20,
-        "long_only": false,
-        "trend": "with",
-        "osob": 0.0,
-        "confl": "none",
-        "vol_filter": false
-      },
-      "split_date": "2019-04-26",
-      "out_of_sample": {
-        "trades": 51,
-        "win_rate": 41.2,
-        "profit_factor": 1.14,
-        "expectancy_r": 0.081,
-        "total_r": 4.14,
-        "t_stat": 0.4
-      },
-      "variants_tested": 240,
-      "family": "smc",
-      "data_from": "2011-10-13",
-      "data_to": "2026-12-01"
-    },
-    "GBPUSD:scalp:trend": {
-      "trades": 13,
-      "years": 2.68,
-      "trades_per_month": 0.4,
-      "win_rate": 69.2,
-      "tp1_rate": 61.5,
-      "tp2_rate": 23.1,
-      "tp3_rate": 7.7,
-      "expectancy_r": 0.38,
-      "t_stat": 1.33,
-      "total_r": 4.94,
-      "profit_factor": 2.52,
-      "max_dd_r": -1.08,
-      "max_dd_pct": -1.08,
-      "return_pct": 4.98,
-      "max_losing_streak": 2,
-      "per_year": {
-        "2024": {
-          "trades": 4,
-          "R": -0.58
-        },
-        "2025": {
-          "trades": 5,
-          "R": 4.57
-        },
-        "2026": {
-          "trades": 4,
-          "R": 0.95
-        }
-      },
-      "approved": false,
-      "tier_b": false,
-      "params": {
-        "tp_r": [
-          1.0,
-          2.0,
-          3.0
-        ],
-        "min_sl_atr": 1.0,
-        "adx_min": 20,
-        "mode": "breakout",
-        "rsi_pull": 45.0,
-        "breakout_n": 24,
-        "long_only": false,
-        "trend": "with",
-        "osob": 0.0,
-        "confl": "none",
-        "vol_filter": false
-      },
-      "split_date": "2025-07-11",
-      "out_of_sample": {
-        "trades": 8,
-        "win_rate": 37.5,
-        "profit_factor": 0.41,
-        "expectancy_r": -0.361,
-        "total_r": -2.89,
-        "t_stat": -1.11
-      },
-      "variants_tested": 102,
-      "family": "trend",
-      "data_from": "2024-03-13",
-      "data_to": "2026-12-01"
-    },
-    "GBPUSD:scalp:smc": {
-      "trades": 49,
-      "years": 2.72,
-      "trades_per_month": 1.5,
-      "win_rate": 59.2,
-      "tp1_rate": 59.2,
-      "tp2_rate": 28.6,
-      "tp3_rate": 14.3,
-      "expectancy_r": 0.097,
-      "t_stat": 0.6,
-      "total_r": 4.75,
-      "profit_factor": 1.22,
-      "max_dd_r": -4.46,
-      "max_dd_pct": -4.39,
-      "return_pct": 4.54,
-      "max_losing_streak": 4,
-      "per_year": {
-        "2024": {
-          "trades": 19,
-          "R": 5.44
-        },
-        "2025": {
-          "trades": 16,
-          "R": 0.96
-        },
-        "2026": {
-          "trades": 14,
-          "R": -1.65
-        }
-      },
-      "approved": false,
-      "tier_b": false,
-      "params": {
-        "tp_r": [
-          1.0,
-          2.0,
-          3.0
-        ],
-        "min_sl_atr": 1.0,
-        "adx_min": 22.0,
-        "mode": "sweep",
-        "rsi_pull": 45.0,
-        "breakout_n": 20,
-        "long_only": false,
-        "trend": "any",
-        "osob": 35.0,
-        "confl": "none",
-        "vol_filter": false
-      },
-      "split_date": "2025-07-11",
-      "out_of_sample": {
-        "trades": 19,
-        "win_rate": 42.1,
-        "profit_factor": 0.58,
-        "expectancy_r": -0.259,
-        "total_r": -4.92,
-        "t_stat": -1.04
-      },
-      "variants_tested": 384,
-      "family": "smc",
-      "data_from": "2024-03-14",
-      "data_to": "2026-12-01"
-    },
-    "USOIL:swing:trend": {
-      "trades": 10,
-      "years": 8.36,
-      "trades_per_month": 0.1,
-      "win_rate": 50.0,
-      "tp1_rate": 50.0,
-      "tp2_rate": 30.0,
-      "tp3_rate": 10.0,
-      "expectancy_r": 0.534,
-      "t_stat": 0.97,
-      "total_r": 5.34,
-      "profit_factor": 2.05,
-      "max_dd_r": -2.03,
-      "max_dd_pct": -2.02,
-      "return_pct": 5.33,
-      "max_losing_streak": 2,
-      "per_year": {
-        "2012": {
-          "trades": 1,
-          "R": -1.02
-        },
-        "2013": {
-          "trades": 1,
-          "R": -1.01
-        },
-        "2014": {
-          "trades": 1,
-          "R": 2.24
-        },
-        "2016": {
-          "trades": 2,
-          "R": -0.53
-        },
-        "2018": {
-          "trades": 1,
-          "R": -1.01
-        },
-        "2020": {
-          "trades": 3,
-          "R": 4.28
-        },
-        "2021": {
-          "trades": 1,
-          "R": 2.38
-        }
-      },
-      "approved": false,
-      "tier_b": false,
-      "params": {
-        "tp_r": [
-          1.5,
-          3.0,
-          4.5
-        ],
-        "min_sl_atr": 1.0,
-        "adx_min": 25,
-        "mode": "breakout",
-        "rsi_pull": 45.0,
-        "breakout_n": 55,
-        "long_only": false,
-        "trend": "with",
-        "osob": 0.0,
-        "confl": "none",
-        "vol_filter": false
-      },
-      "split_date": "2019-05-07",
-      "out_of_sample": {
-        "trades": 0,
-        "win_rate": null,
-        "profit_factor": null,
-        "expectancy_r": null,
-        "total_r": null,
-        "t_stat": null
-      },
-      "variants_tested": 102,
-      "family": "trend",
-      "data_from": "2012-11-05",
-      "data_to": "2026-12-01"
-    },
-    "USOIL:swing:smc": {
-      "trades": 16,
-      "years": 14.14,
-      "trades_per_month": 0.09,
-      "win_rate": 68.8,
-      "tp1_rate": 68.8,
-      "tp2_rate": 31.2,
-      "tp3_rate": 31.2,
-      "expectancy_r": 0.95,
-      "t_stat": 2.26,
-      "total_r": 15.2,
-      "profit_factor": 3.98,
-      "max_dd_r": -3.08,
-      "max_dd_pct": -3.05,
-      "return_pct": 16.09,
-      "max_losing_streak": 3,
-      "per_year": {
-        "2011": {
-          "trades": 1,
-          "R": -1.02
-        },
-        "2012": {
-          "trades": 1,
-          "R": 1.99
-        },
-        "2013": {
-          "trades": 1,
-          "R": -1.02
-        },
-        "2014": {
-          "trades": 3,
-          "R": -1.59
-        },
-        "2017": {
-          "trades": 1,
-          "R": 2.96
-        },
-        "2018": {
-          "trades": 2,
-          "R": 3.45
-        },
-        "2019": {
-          "trades": 3,
-          "R": 3.92
-        },
-        "2021": {
-          "trades": 1,
-          "R": 2.98
-        },
-        "2022": {
-          "trades": 1,
-          "R": -1.01
-        },
-        "2023": {
-          "trades": 1,
-          "R": 2.98
-        },
-        "2025": {
-          "trades": 1,
-          "R": 1.58
-        }
-      },
-      "approved": true,
-      "tier_b": false,
-      "params": {
-        "tp_r": [
-          1.5,
-          3.0,
-          4.5
-        ],
-        "min_sl_atr": 1.0,
-        "adx_min": 20.0,
-        "mode": "ob",
-        "rsi_pull": 45.0,
-        "breakout_n": 20,
-        "long_only": false,
-        "trend": "any",
-        "osob": 0.0,
-        "confl": "discount",
-        "vol_filter": false
-      },
-      "split_date": "2019-05-07",
-      "out_of_sample": {
-        "trades": 7,
-        "win_rate": 85.7,
-        "profit_factor": 11.32,
-        "expectancy_r": 1.492,
-        "total_r": 10.44,
-        "t_stat": 2.5
-      },
-      "variants_tested": 336,
-      "family": "smc",
-      "data_from": "2011-10-18",
-      "data_to": "2026-12-01"
-    },
-    "USOIL:scalp:trend": {
-      "trades": 23,
-      "years": 0.66,
-      "trades_per_month": 2.89,
-      "win_rate": 69.6,
-      "tp1_rate": 69.6,
-      "tp2_rate": 52.2,
-      "tp3_rate": 39.1,
-      "expectancy_r": 0.426,
-      "t_stat": 1.89,
-      "total_r": 9.8,
-      "profit_factor": 2.35,
-      "max_dd_r": -3.13,
-      "max_dd_pct": -3.1,
-      "return_pct": 10.13,
-      "max_losing_streak": 3,
-      "per_year": {
-        "2026": {
-          "trades": 23,
-          "R": 9.8
-        }
-      },
-      "approved": false,
-      "tier_b": true,
-      "params": {
-        "tp_r": [
-          1.0,
-          1.5,
-          2.0
-        ],
-        "min_sl_atr": 1.0,
-        "adx_min": 22.0,
-        "mode": "meanrev",
-        "rsi_pull": 45.0,
-        "breakout_n": 20,
-        "long_only": true,
-        "trend": "with",
-        "osob": 0.0,
-        "confl": "none",
-        "vol_filter": false
-      },
-      "split_date": "2025-09-26",
-      "out_of_sample": {
-        "trades": 14,
-        "win_rate": 64.3,
-        "profit_factor": 1.89,
-        "expectancy_r": 0.336,
-        "total_r": 4.71,
-        "t_stat": 1.09
-      },
-      "variants_tested": 102,
-      "family": "trend",
-      "data_from": "2026-03-04",
-      "data_to": "2026-12-01"
-    },
-    "USOIL:scalp:smc": {
-      "trades": 85,
-      "years": 2.35,
-      "trades_per_month": 3.02,
-      "win_rate": 57.6,
-      "tp1_rate": 57.6,
-      "tp2_rate": 37.6,
-      "tp3_rate": 22.4,
-      "expectancy_r": 0.208,
-      "t_stat": 1.6,
-      "total_r": 17.7,
-      "profit_factor": 1.48,
-      "max_dd_r": -10.93,
-      "max_dd_pct": -10.46,
-      "return_pct": 18.62,
-      "max_losing_streak": 5,
-      "per_year": {
-        "2024": {
-          "trades": 14,
-          "R": 4.47
-        },
-        "2025": {
-          "trades": 29,
-          "R": 5.78
-        },
-        "2026": {
-          "trades": 42,
-          "R": 7.46
-        }
-      },
-      "approved": false,
-      "tier_b": true,
-      "params": {
-        "tp_r": [
-          1.0,
-          2.0,
-          3.0
-        ],
-        "min_sl_atr": 1.0,
-        "adx_min": 22.0,
-        "mode": "sweep",
-        "rsi_pull": 45.0,
-        "breakout_n": 20,
-        "long_only": false,
-        "trend": "any",
-        "osob": 0.0,
-        "confl": "discount",
-        "vol_filter": false
-      },
-      "split_date": "2025-09-26",
-      "out_of_sample": {
-        "trades": 52,
-        "win_rate": 59.6,
-        "profit_factor": 1.26,
-        "expectancy_r": 0.112,
-        "total_r": 5.8,
-        "t_stat": 0.74
-      },
-      "variants_tested": 372,
-      "family": "smc",
-      "data_from": "2024-07-25",
-      "data_to": "2026-12-01"
-    },
-    "XAGUSD:swing:trend": {
-      "trades": 28,
-      "years": 14.53,
-      "trades_per_month": 0.16,
-      "win_rate": 53.6,
-      "tp1_rate": 53.6,
-      "tp2_rate": 32.1,
-      "tp3_rate": 17.9,
-      "expectancy_r": 0.083,
-      "t_stat": 0.4,
-      "total_r": 2.32,
-      "profit_factor": 1.19,
-      "max_dd_r": -3.59,
-      "max_dd_pct": -3.56,
-      "return_pct": 2.18,
-      "max_losing_streak": 3,
-      "per_year": {
-        "2011": {
-          "trades": 1,
-          "R": 1.22
-        },
-        "2012": {
-          "trades": 2,
-          "R": -0.77
-        },
-        "2013": {
-          "trades": 2,
-          "R": -1.03
-        },
-        "2014": {
-          "trades": 3,
-          "R": -0.74
-        },
-        "2015": {
-          "trades": 2,
-          "R": 0.46
-        },
-        "2016": {
-          "trades": 1,
-          "R": 0.23
-        },
-        "2017": {
-          "trades": 1,
-          "R": -1.05
-        },
-        "2019": {
-          "trades": 1,
-          "R": 1.54
-        },
-        "2020": {
-          "trades": 2,
-          "R": -0.8
-        },
-        "2021": {
-          "trades": 2,
-          "R": 3.14
-        },
-        "2022": {
-          "trades": 3,
-          "R": -0.04
-        },
-        "2023": {
-          "trades": 2,
-          "R": -2.05
-        },
-        "2024": {
-          "trades": 2,
-          "R": 0.56
-        },
-        "2025": {
-          "trades": 1,
-          "R": 1.58
-        },
-        "2026": {
-          "trades": 3,
-          "R": 0.06
-        }
-      },
-      "approved": false,
-      "tier_b": false,
-      "params": {
-        "tp_r": [
-          0.8,
-          1.6,
-          2.4
-        ],
-        "min_sl_atr": 1.0,
-        "adx_min": 15,
-        "mode": "pullback",
-        "rsi_pull": 45,
-        "breakout_n": 20,
-        "long_only": false,
-        "trend": "with",
-        "osob": 0.0,
-        "confl": "none",
-        "vol_filter": false
-      },
-      "split_date": "2019-05-08",
-      "out_of_sample": {
-        "trades": 10,
-        "win_rate": 40.0,
-        "profit_factor": 0.69,
-        "expectancy_r": -0.194,
-        "total_r": -1.94,
-        "t_stat": -0.54
-      },
-      "variants_tested": 84,
-      "family": "trend",
-      "data_from": "2011-11-02",
-      "data_to": "2026-12-01"
-    },
-    "XAGUSD:swing:smc": {
-      "trades": 15,
-      "years": 14.92,
-      "trades_per_month": 0.08,
-      "win_rate": 53.3,
-      "tp1_rate": 46.7,
-      "tp2_rate": 26.7,
-      "tp3_rate": 26.7,
-      "expectancy_r": 0.46,
-      "t_stat": 1.04,
-      "total_r": 6.89,
-      "profit_factor": 1.94,
-      "max_dd_r": -4.72,
-      "max_dd_pct": -4.64,
-      "return_pct": 6.9,
-      "max_losing_streak": 3,
-      "per_year": {
-        "2011": {
-          "trades": 1,
-          "R": 2.97
-        },
-        "2012": {
-          "trades": 1,
-          "R": 2.96
-        },
-        "2013": {
-          "trades": 1,
-          "R": 2.93
-        },
-        "2015": {
-          "trades": 2,
-          "R": -2.16
-        },
-        "2017": {
-          "trades": 1,
-          "R": 0.37
-        },
-        "2018": {
-          "trades": 1,
-          "R": 0.39
-        },
-        "2020": {
-          "trades": 1,
-          "R": 2.94
-        },
-        "2021": {
-          "trades": 1,
-          "R": -1.05
-        },
-        "2022": {
-          "trades": 1,
-          "R": -1.04
-        },
-        "2024": {
-          "trades": 1,
-          "R": -1.04
-        },
-        "2025": {
-          "trades": 2,
-          "R": -0.58
-        },
-        "2026": {
-          "trades": 2,
-          "R": 0.2
-        }
-      },
-      "approved": false,
-      "tier_b": false,
-      "params": {
-        "tp_r": [
-          1.5,
-          3.0,
-          4.5
-        ],
-        "min_sl_atr": 1.0,
-        "adx_min": 20.0,
-        "mode": "sr",
-        "rsi_pull": 45.0,
-        "breakout_n": 20,
-        "long_only": false,
-        "trend": "any",
-        "osob": 0.0,
-        "confl": "none",
-        "vol_filter": true
-      },
-      "split_date": "2019-05-08",
-      "out_of_sample": {
-        "trades": 14,
-        "win_rate": 21.4,
-        "profit_factor": 0.18,
-        "expectancy_r": -0.682,
-        "total_r": -9.55,
-        "t_stat": -3.32
-      },
-      "variants_tested": 246,
-      "family": "smc",
-      "data_from": "2011-11-10",
-      "data_to": "2026-12-01"
-    },
-    "XAGUSD:scalp:trend": {
-      "trades": 27,
-      "years": 1.97,
-      "trades_per_month": 1.14,
-      "win_rate": 55.6,
-      "tp1_rate": 51.9,
-      "tp2_rate": 33.3,
-      "tp3_rate": 14.8,
-      "expectancy_r": 0.319,
-      "t_stat": 1.4,
-      "total_r": 8.61,
-      "profit_factor": 1.85,
-      "max_dd_r": -6.17,
-      "max_dd_pct": -6.02,
-      "return_pct": 8.78,
-      "max_losing_streak": 6,
-      "per_year": {
-        "2024": {
-          "trades": 4,
-          "R": -0.53
-        },
-        "2025": {
-          "trades": 18,
-          "R": 3.89
-        },
-        "2026": {
-          "trades": 5,
-          "R": 5.25
-        }
-      },
-      "approved": false,
-      "tier_b": true,
-      "params": {
-        "tp_r": [
-          1.0,
-          2.0,
-          3.0
-        ],
-        "min_sl_atr": 1.0,
-        "adx_min": 25,
-        "mode": "pullback",
-        "rsi_pull": 45,
-        "breakout_n": 20,
-        "long_only": false,
-        "trend": "with",
-        "osob": 0.0,
-        "confl": "none",
-        "vol_filter": false
-      },
-      "split_date": "2025-09-23",
-      "out_of_sample": {
-        "trades": 13,
-        "win_rate": 53.8,
-        "profit_factor": 1.2,
-        "expectancy_r": 0.094,
-        "total_r": 1.22,
-        "t_stat": 0.29
-      },
-      "variants_tested": 102,
-      "family": "trend",
-      "data_from": "2024-10-24",
-      "data_to": "2026-12-01"
-    },
-    "XAGUSD:scalp:smc": {
-      "trades": 60,
-      "years": 2.2,
-      "trades_per_month": 2.27,
-      "win_rate": 50.0,
-      "tp1_rate": 48.3,
-      "tp2_rate": 31.7,
-      "tp3_rate": 18.3,
-      "expectancy_r": 0.093,
-      "t_stat": 0.58,
-      "total_r": 5.57,
-      "profit_factor": 1.18,
-      "max_dd_r": -7.47,
-      "max_dd_pct": -7.29,
-      "return_pct": 5.25,
-      "max_losing_streak": 5,
-      "per_year": {
-        "2024": {
-          "trades": 9,
-          "R": -1.18
-        },
-        "2025": {
-          "trades": 35,
-          "R": 6.44
-        },
-        "2026": {
-          "trades": 16,
-          "R": 0.3
-        }
-      },
-      "approved": false,
-      "tier_b": false,
-      "params": {
-        "tp_r": [
-          1.0,
-          2.0,
-          3.0
-        ],
-        "min_sl_atr": 1.5,
-        "adx_min": 22.0,
-        "mode": "sweep",
-        "rsi_pull": 45.0,
-        "breakout_n": 20,
-        "long_only": false,
-        "trend": "with",
-        "osob": 0.0,
-        "confl": "none",
-        "vol_filter": true
-      },
-      "split_date": "2025-09-23",
-      "out_of_sample": {
-        "trades": 8,
-        "win_rate": 50.0,
-        "profit_factor": 0.92,
-        "expectancy_r": -0.032,
-        "total_r": -0.25,
-        "t_stat": -0.09
-      },
-      "variants_tested": 366,
-      "family": "smc",
-      "data_from": "2024-08-27",
-      "data_to": "2026-12-01"
-    },
-    "US500:swing:trend": {
-      "trades": 58,
-      "years": 14.56,
-      "trades_per_month": 0.33,
-      "win_rate": 58.6,
-      "tp1_rate": 48.3,
-      "tp2_rate": 13.8,
-      "tp3_rate": 1.7,
-      "expectancy_r": 0.201,
-      "t_stat": 1.48,
-      "total_r": 11.69,
-      "profit_factor": 1.53,
-      "max_dd_r": -5.25,
-      "max_dd_pct": -5.14,
-      "return_pct": 12.04,
-      "max_losing_streak": 6,
-      "per_year": {
-        "2012": {
-          "trades": 4,
-          "R": 0.53
-        },
-        "2013": {
-          "trades": 5,
-          "R": 4.66
-        },
-        "2014": {
-          "trades": 3,
-          "R": 3.09
-        },
-        "2015": {
-          "trades": 7,
-          "R": -2.95
-        },
-        "2016": {
-          "trades": 5,
-          "R": -0.16
-        },
-        "2017": {
-          "trades": 3,
-          "R": 3.11
-        },
-        "2018": {
-          "trades": 3,
-          "R": 1.73
-        },
-        "2019": {
-          "trades": 3,
-          "R": 2.85
-        },
-        "2020": {
-          "trades": 4,
-          "R": -0.56
-        },
-        "2021": {
-          "trades": 6,
-          "R": 2.8
-        },
-        "2022": {
-          "trades": 4,
-          "R": -3.24
-        },
-        "2023": {
-          "trades": 1,
-          "R": -1.01
-        },
-        "2024": {
-          "trades": 5,
-          "R": 0.94
-        },
-        "2025": {
-          "trades": 2,
-          "R": 0.58
-        },
-        "2026": {
-          "trades": 3,
-          "R": -0.69
-        }
-      },
-      "approved": false,
-      "tier_b": false,
-      "params": {
-        "tp_r": [
-          1.0,
-          2.0,
-          3.0
-        ],
-        "min_sl_atr": 1.5,
-        "adx_min": 15,
-        "mode": "pullback",
-        "rsi_pull": 45,
-        "breakout_n": 20,
-        "long_only": false,
-        "trend": "with",
-        "osob": 0.0,
-        "confl": "none",
-        "vol_filter": false
-      },
-      "split_date": "2019-05-03",
-      "out_of_sample": {
-        "trades": 30,
-        "win_rate": 50.0,
-        "profit_factor": 1.08,
-        "expectancy_r": 0.033,
-        "total_r": 0.99,
-        "t_stat": 0.18
-      },
-      "variants_tested": 102,
-      "family": "trend",
-      "data_from": "2012-04-13",
-      "data_to": "2026-12-01"
-    },
-    "US500:swing:smc": {
-      "trades": 84,
-      "years": 14.99,
-      "trades_per_month": 0.47,
-      "win_rate": 46.4,
-      "tp1_rate": 44.0,
-      "tp2_rate": 20.2,
-      "tp3_rate": 4.8,
-      "expectancy_r": 0.285,
-      "t_stat": 1.72,
-      "total_r": 23.96,
-      "profit_factor": 1.52,
-      "max_dd_r": -5.87,
-      "max_dd_pct": -5.76,
-      "return_pct": 25.83,
-      "max_losing_streak": 5,
-      "per_year": {
-        "2011": {
-          "trades": 1,
-          "R": -1.02
-        },
-        "2012": {
-          "trades": 8,
-          "R": 1.75
-        },
-        "2013": {
-          "trades": 3,
-          "R": 3.12
-        },
-        "2014": {
-          "trades": 6,
-          "R": -3.09
-        },
-        "2015": {
-          "trades": 5,
-          "R": 2.94
-        },
-        "2016": {
-          "trades": 9,
-          "R": -1.22
-        },
-        "2017": {
-          "trades": 5,
-          "R": 4.49
-        },
-        "2018": {
-          "trades": 5,
-          "R": 3.02
-        },
-        "2019": {
-          "trades": 5,
-          "R": 7.46
-        },
-        "2020": {
-          "trades": 3,
-          "R": 1.49
-        },
-        "2021": {
-          "trades": 3,
-          "R": 2.97
-        },
-        "2022": {
-          "trades": 7,
-          "R": -0.05
-        },
-        "2023": {
-          "trades": 6,
-          "R": 1.55
-        },
-        "2024": {
-          "trades": 4,
-          "R": 3.88
-        },
-        "2025": {
-          "trades": 6,
-          "R": -2.85
-        },
-        "2026": {
-          "trades": 8,
-          "R": -0.48
-        }
-      },
-      "approved": false,
-      "tier_b": true,
-      "params": {
-        "tp_r": [
-          1.5,
-          3.0,
-          4.5
-        ],
-        "min_sl_atr": 1.5,
-        "adx_min": 20.0,
-        "mode": "sr",
-        "rsi_pull": 45.0,
-        "breakout_n": 20,
-        "long_only": false,
-        "trend": "with",
-        "osob": 0.0,
-        "confl": "none",
-        "vol_filter": false
-      },
-      "split_date": "2019-05-03",
-      "out_of_sample": {
-        "trades": 46,
-        "win_rate": 41.3,
-        "profit_factor": 1.2,
-        "expectancy_r": 0.118,
-        "total_r": 5.43,
-        "t_stat": 0.53
-      },
-      "variants_tested": 294,
-      "family": "smc",
-      "data_from": "2011-11-21",
-      "data_to": "2026-12-01"
-    },
-    "US500:scalp:trend": {
-      "trades": 34,
-      "years": 2.59,
-      "trades_per_month": 1.09,
-      "win_rate": 67.6,
-      "tp1_rate": 61.8,
-      "tp2_rate": 20.6,
-      "tp3_rate": 5.9,
-      "expectancy_r": 0.201,
-      "t_stat": 1.3,
-      "total_r": 6.84,
-      "profit_factor": 1.65,
-      "max_dd_r": -3.14,
-      "max_dd_pct": -3.11,
-      "return_pct": 6.92,
-      "max_losing_streak": 3,
-      "per_year": {
-        "2024": {
-          "trades": 10,
-          "R": 3.4
-        },
-        "2025": {
-          "trades": 13,
-          "R": 5.83
-        },
-        "2026": {
-          "trades": 11,
-          "R": -2.4
-        }
-      },
-      "approved": false,
-      "tier_b": false,
-      "params": {
-        "tp_r": [
-          0.8,
-          1.5,
-          2.2
-        ],
-        "min_sl_atr": 1.5,
-        "adx_min": 15,
-        "mode": "breakout",
-        "rsi_pull": 45.0,
-        "breakout_n": 24,
-        "long_only": false,
-        "trend": "with",
-        "osob": 0.0,
-        "confl": "none",
-        "vol_filter": false
-      },
-      "split_date": "2025-07-11",
-      "out_of_sample": {
-        "trades": 48,
-        "win_rate": 39.6,
-        "profit_factor": 0.7,
-        "expectancy_r": -0.182,
-        "total_r": -8.75,
-        "t_stat": -1.12
-      },
-      "variants_tested": 102,
-      "family": "trend",
-      "data_from": "2024-03-20",
-      "data_to": "2026-12-01"
-    },
-    "US500:scalp:smc": {
-      "trades": 81,
-      "years": 2.74,
-      "trades_per_month": 2.46,
-      "win_rate": 59.3,
-      "tp1_rate": 59.3,
-      "tp2_rate": 37.0,
-      "tp3_rate": 23.5,
-      "expectancy_r": 0.277,
-      "t_stat": 2.04,
-      "total_r": 22.4,
-      "profit_factor": 1.66,
-      "max_dd_r": -3.52,
-      "max_dd_pct": -3.53,
-      "return_pct": 24.34,
-      "max_losing_streak": 3,
-      "per_year": {
-        "2024": {
-          "trades": 26,
-          "R": 10.92
-        },
-        "2025": {
-          "trades": 32,
-          "R": 10.09
-        },
-        "2026": {
-          "trades": 23,
-          "R": 1.4
-        }
-      },
-      "approved": false,
-      "tier_b": true,
-      "params": {
-        "tp_r": [
-          1.0,
-          2.0,
-          3.0
-        ],
-        "min_sl_atr": 1.5,
-        "adx_min": 22.0,
-        "mode": "sweep",
-        "rsi_pull": 45.0,
-        "breakout_n": 20,
-        "long_only": false,
-        "trend": "any",
-        "osob": 0.0,
-        "confl": "sr",
-        "vol_filter": false
-      },
-      "split_date": "2025-07-11",
-      "out_of_sample": {
-        "trades": 39,
-        "win_rate": 53.8,
-        "profit_factor": 1.29,
-        "expectancy_r": 0.136,
-        "total_r": 5.29,
-        "t_stat": 0.72
-      },
-      "variants_tested": 324,
-      "family": "smc",
-      "data_from": "2024-02-21",
-      "data_to": "2026-12-01"
-    },
-    "US30:swing:trend": {
-      "trades": 25,
-      "years": 13.73,
-      "trades_per_month": 0.15,
-      "win_rate": 60.0,
-      "tp1_rate": 32.0,
-      "tp2_rate": 4.0,
-      "tp3_rate": 0.0,
-      "expectancy_r": 0.377,
-      "t_stat": 1.5,
-      "total_r": 9.42,
-      "profit_factor": 1.97,
-      "max_dd_r": -3.71,
-      "max_dd_pct": -3.66,
-      "return_pct": 9.65,
-      "max_losing_streak": 4,
-      "per_year": {
-        "2012": {
-          "trades": 1,
-          "R": -1.01
-        },
-        "2013": {
-          "trades": 1,
-          "R": 1.75
-        },
-        "2014": {
-          "trades": 1,
-          "R": 0.55
-        },
-        "2015": {
-          "trades": 3,
-          "R": -1.43
-        },
-        "2016": {
-          "trades": 2,
-          "R": 4.23
-        },
-        "2017": {
-          "trades": 1,
-          "R": 1.48
-        },
-        "2018": {
-          "trades": 3,
-          "R": 0.47
-        },
-        "2020": {
-          "trades": 3,
-          "R": -0.6
-        },
-        "2021": {
-          "trades": 3,
-          "R": 2.97
-        },
-        "2022": {
-          "trades": 1,
-          "R": -1.0
-        },
-        "2023": {
-          "trades": 2,
-          "R": -2.01
-        },
-        "2024": {
-          "trades": 1,
-          "R": 1.67
-        },
-        "2025": {
-          "trades": 3,
-          "R": 2.33
-        }
-      },
-      "approved": false,
-      "tier_b": true,
-      "params": {
-        "tp_r": [
-          1.5,
-          3.0,
-          4.5
-        ],
-        "min_sl_atr": 1.0,
-        "adx_min": 15,
-        "mode": "pullback",
-        "rsi_pull": 40,
-        "breakout_n": 20,
-        "long_only": false,
-        "trend": "with",
-        "osob": 0.0,
-        "confl": "none",
-        "vol_filter": false
-      },
-      "split_date": "2019-05-03",
-      "out_of_sample": {
-        "trades": 12,
-        "win_rate": 50.0,
-        "profit_factor": 1.38,
-        "expectancy_r": 0.163,
-        "total_r": 1.95,
-        "t_stat": 0.48
-      },
-      "variants_tested": 102,
-      "family": "trend",
-      "data_from": "2012-04-18",
-      "data_to": "2026-12-01"
-    },
-    "US30:swing:smc": {
-      "trades": 24,
-      "years": 13.59,
-      "trades_per_month": 0.15,
-      "win_rate": 58.3,
-      "tp1_rate": 58.3,
-      "tp2_rate": 25.0,
-      "tp3_rate": 12.5,
-      "expectancy_r": 0.528,
-      "t_stat": 1.63,
-      "total_r": 12.67,
-      "profit_factor": 2.26,
-      "max_dd_r": -3.54,
-      "max_dd_pct": -3.5,
-      "return_pct": 13.15,
-      "max_losing_streak": 2,
-      "per_year": {
-        "2012": {
-          "trades": 3,
-          "R": 0.65
-        },
-        "2014": {
-          "trades": 2,
-          "R": 5.8
-        },
-        "2015": {
-          "trades": 1,
-          "R": -1.01
-        },
-        "2017": {
-          "trades": 1,
-          "R": -1.02
-        },
-        "2018": {
-          "trades": 2,
-          "R": -0.51
-        },
-        "2019": {
-          "trades": 4,
-          "R": 4.02
-        },
-        "2021": {
-          "trades": 1,
-          "R": 0.49
-        },
-        "2022": {
-          "trades": 4,
-          "R": 1.49
-        },
-        "2023": {
-          "trades": 3,
-          "R": 2.48
-        },
-        "2025": {
-          "trades": 2,
-          "R": 1.27
-        },
-        "2026": {
-          "trades": 1,
-          "R": -1.0
-        }
-      },
-      "approved": false,
-      "tier_b": true,
-      "params": {
-        "tp_r": [
-          1.5,
-          3.0,
-          4.5
-        ],
-        "min_sl_atr": 1.5,
-        "adx_min": 20.0,
-        "mode": "sr",
-        "rsi_pull": 45.0,
-        "breakout_n": 20,
-        "long_only": false,
-        "trend": "any",
-        "osob": 35.0,
-        "confl": "discount",
-        "vol_filter": false
-      },
-      "split_date": "2019-05-03",
-      "out_of_sample": {
-        "trades": 34,
-        "win_rate": 47.1,
-        "profit_factor": 1.22,
-        "expectancy_r": 0.115,
-        "total_r": 3.92,
-        "t_stat": 0.47
-      },
-      "variants_tested": 336,
-      "family": "smc",
-      "data_from": "2012-08-22",
-      "data_to": "2026-12-01"
-    },
-    "US30:scalp:trend": {
-      "trades": 9,
-      "years": 2.42,
-      "trades_per_month": 0.31,
-      "win_rate": 55.6,
-      "tp1_rate": 44.4,
-      "tp2_rate": 33.3,
-      "tp3_rate": 22.2,
-      "expectancy_r": 0.354,
-      "t_stat": 0.8,
-      "total_r": 3.18,
-      "profit_factor": 1.81,
-      "max_dd_r": -1.9,
-      "max_dd_pct": -1.89,
-      "return_pct": 3.16,
-      "max_losing_streak": 2,
-      "per_year": {
-        "2024": {
-          "trades": 2,
-          "R": 2.66
-        },
-        "2025": {
-          "trades": 5,
-          "R": -0.46
-        },
-        "2026": {
-          "trades": 2,
-          "R": 0.98
-        }
-      },
-      "approved": false,
-      "tier_b": false,
-      "params": {
-        "tp_r": [
-          1.0,
-          2.0,
-          3.0
-        ],
-        "min_sl_atr": 1.0,
-        "adx_min": 25,
-        "mode": "pullback",
-        "rsi_pull": 40,
-        "breakout_n": 20,
-        "long_only": false,
-        "trend": "with",
-        "osob": 0.0,
-        "confl": "none",
-        "vol_filter": false
-      },
-      "split_date": "2025-07-11",
-      "out_of_sample": {
-        "trades": 19,
-        "win_rate": 42.1,
-        "profit_factor": 0.85,
-        "expectancy_r": -0.073,
-        "total_r": -1.38,
-        "t_stat": -0.3
-      },
-      "variants_tested": 102,
-      "family": "trend",
-      "data_from": "2024-03-18",
-      "data_to": "2026-12-01"
-    },
-    "US30:scalp:smc": {
-      "trades": 13,
-      "years": 2.41,
-      "trades_per_month": 0.45,
-      "win_rate": 84.6,
-      "tp1_rate": 84.6,
-      "tp2_rate": 46.2,
-      "tp3_rate": 30.8,
-      "expectancy_r": 0.857,
-      "t_stat": 2.95,
-      "total_r": 11.14,
-      "profit_factor": 6.49,
-      "max_dd_r": -1.03,
-      "max_dd_pct": -1.03,
-      "return_pct": 11.66,
-      "max_losing_streak": 1,
-      "per_year": {
-        "2024": {
-          "trades": 6,
-          "R": 6.87
-        },
-        "2025": {
-          "trades": 4,
-          "R": 3.16
-        },
-        "2026": {
-          "trades": 3,
-          "R": 1.12
-        }
-      },
-      "approved": false,
-      "tier_b": false,
-      "params": {
-        "tp_r": [
-          1.0,
-          2.0,
-          3.0
-        ],
-        "min_sl_atr": 1.0,
-        "adx_min": 22.0,
-        "mode": "sweep",
-        "rsi_pull": 45.0,
-        "breakout_n": 20,
-        "long_only": false,
-        "trend": "with",
-        "osob": 0.0,
-        "confl": "sr",
-        "vol_filter": true
-      },
-      "split_date": "2025-07-11",
-      "out_of_sample": {
-        "trades": 27,
-        "win_rate": 51.9,
-        "profit_factor": 1.03,
-        "expectancy_r": 0.014,
-        "total_r": 0.38,
-        "t_stat": 0.07
-      },
-      "variants_tested": 384,
-      "family": "smc",
-      "data_from": "2024-04-02",
-      "data_to": "2026-12-01"
+      "data_to": "2026-12-05"
     }
   }
 }
