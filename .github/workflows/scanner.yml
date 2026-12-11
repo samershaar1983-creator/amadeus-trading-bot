@@ -10,7 +10,10 @@ on:
         type: boolean
         default: false
   schedule:
-    - cron: "4 * * * *"
+    - cron: "4,34 * * * *"   # twice an hour: GitHub often skips scheduled runs, so this keeps the scan roughly hourly
+concurrency:
+  group: scanner
+  cancel-in-progress: false
 jobs:
   scan:
     runs-on: ubuntu-latest
@@ -39,7 +42,7 @@ jobs:
       - if: steps.check.outputs.skip != '1'
         run: pip install -r requirements.txt && python scan_once.py
       - uses: actions/cache/save@v4
-        if: steps.check.outputs.skip != '1'
+        if: always() && steps.check.outputs.skip != '1'
         with:
           path: state
           key: sent-${{ github.run_id }}
