@@ -46,6 +46,9 @@ import os as _os
 # Instruments the bot actually scans and studies. Override with env ACTIVE_INSTRUMENTS="XAUUSD,NAS100,..."
 ACTIVE = [k.strip() for k in _os.environ.get("ACTIVE_INSTRUMENTS", "XAUUSD,NAS100,BTCUSD").split(",")
           if k.strip() in INSTRUMENTS]
+# Setups paused by the user even if the study approves them, e.g. "BTCUSD:scalp" (all families) or
+# "BTCUSD:scalp:smc". Override with env PAUSED_SETUPS (empty string = nothing paused).
+PAUSED = [k.strip() for k in _os.environ.get("PAUSED_SETUPS", "BTCUSD:scalp").split(",") if k.strip()]
 
 
 @dataclass(frozen=True)

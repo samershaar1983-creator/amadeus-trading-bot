@@ -7,7 +7,7 @@ from pathlib import Path
 from dataclasses import replace
 
 from .research import FAMILIES, FAMILY_AR, study
-from .config import ACTIVE, INSTRUMENTS, NEWS_BLACKOUT_MIN, QUALITY_GATE, STYLES
+from .config import ACTIVE, PAUSED, INSTRUMENTS, NEWS_BLACKOUT_MIN, QUALITY_GATE, STYLES
 from .data import download, drop_open_candle
 from .news import in_blackout
 from .risk import lot_size
@@ -97,7 +97,8 @@ def scan(results: dict | None = None, ignore_news: bool = False, include_b: bool
             t = tier_of(st)
             return t == "A" or (include_b and t in ("B", "C"))
         combos = [(s, fam) for s in STYLES for fam in FAMILIES
-                  if ok(results["setups"].get(f"{key}:{s}:{fam}", {}))]
+                  if ok(results["setups"].get(f"{key}:{s}:{fam}", {}))
+                  and f"{key}:{s}" not in PAUSED and f"{key}:{s}:{fam}" not in PAUSED]
         if not combos:
             continue
         try:
